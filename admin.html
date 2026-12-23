@@ -1,28 +1,620 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin MSR</title><link rel="stylesheet" href="style.css">
-<style>table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--garis);padding:8px;text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.geser{overflow-x:auto}@media print{nav,button,input,form{display:none}}</style></head><body data-tema="malam"><main><h1>Admin MSR</h1><nav id="menu"></nav><p id="info" role="status"></p><div id="isi"></div></main>
-<script src="config.js"></script><script>
-const $=s=>document.querySelector(s),S=sessionStorage,cache={};
-const el=(t,x,p=$('#isi'))=>{const n=document.createElement(t);n.textContent=x||'';p.append(n);return n};
-const info=x=>$('#info').textContent=x||'';
-const btn=(x,f,p)=>{const b=el('button',x,p);b.type='button';b.onclick=f;return b};
-async function api(action,data={}){info('Memproses…');try{const r=await(await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action,data,token:S.token})})).json();info(r.message==='SESI'?'':r.message);if(r.message==='SESI')keluar();return r}catch(e){info('Koneksi gagal.');return{ok:false}}}
-function form(fields,label,aksi){const f=el('form');fields.forEach(([n,t,v,ph])=>{el('label',ph||n,f);const i=el(/uraian|ringkasan|pesan|isi_/.test(n)?'textarea':'input','',f);i.name=n;if(t)i.type=t;i.value=v||''});const b=el('button',label,f);b.className='btn';f.onsubmit=async e=>{e.preventDefault();b.disabled=true;await aksi(Object.fromEntries(new FormData(f)));b.disabled=false};return f}
-//function login(){$('#menu').textContent=$('#isi').textContent='';form([['email','email'],['password','password']],'Masuk',async d=>{const r=await api('login',d);if(r.ok){S.token=r.token;mulai()}});btn('Lupa password?',lupa)}
- function login(){$('#menu').textContent=$('#isi').textContent='';form([['email','email'],['password','password']],'Masuk',async d=>{const r=await api('login',d);if(r.ok){S.token=r.token;mulai()}});btn('Lupa Password ?',lupa)}
-function lupa(){$('#isi').textContent='';form([['email','email']],'Kirim OTP',async d=>{if((await api('mintaOtp',d)).ok){$('#isi').textContent='';info('Jika email terdaftar, OTP sudah dikirim.');form([['otp','','','Kode OTP'],['password','password','','Password baru']],'Simpan password',async x=>{if((await api('reset',{...d,...x})).ok){login();info('Password tersimpan. Silakan masuk.')}});btn('Kembali',login)}});btn('Kembali',login)}
-function keluar(){S.removeItem('token');for(const k in cache)delete cache[k];login()}
-let aktif;
-function mulai(){const m=$('#menu');m.textContent='';['Ringkasan','Pengalaman','Portofolio','Publikasi','Kegiatan','Artikel','Sertifikat','Dokumen','PesanMasuk','Statistik','Pengaturan'].forEach(t=>btn(t,()=>buka(t),m));btn('Keluar',async()=>{await api('keluar');keluar()},m);buka('Ringkasan')}
-async function ambil(tab,baru){if(baru||!cache[tab]){const r=await api('daftar',{tab});if(r.ok)cache[tab]=r}return cache[tab]}
-async function buka(t){aktif=t;$('#isi').textContent='';info();
- if(t==='Pengaturan')return atur();
- if(t==='Ringkasan'){const tabs=['Pengalaman','Portofolio','Publikasi','Kegiatan','PesanMasuk'];const h=await Promise.all(tabs.map(x=>ambil(x)));if(aktif!==t||!h.every(Boolean))return;const g=el('div');g.className='grid';const kartu=(a,n,max)=>{const k=el('div','',g);k.className='kartu';el('h3',a+': '+n,k);const p=el('progress','',k);p.max=max||1;p.value=n};tabs.forEach((x,i)=>kartu(x,h[i].baris.length,Math.max(...h.map(y=>y.baris.length))));const q={};h[4].baris.forEach(r=>q[r.kebutuhan]=(q[r.kebutuhan]||0)+1);Object.entries(q).forEach(([a,n])=>kartu('Pesan '+a,n,h[4].baris.length));const st=await ambil('Statistik',1);if(st&&aktif===t){const v={};st.baris.forEach(r=>{const k=r.tanggal.slice(0,7)+' '+r.halaman;v[k]=(v[k]||0)+Number(r.jumlah)});const m=Math.max(1,...Object.values(v));Object.entries(v).slice(-12).forEach(([a,n])=>kartu(a,n,m))}return}
- const d=await ambil(t);if(d&&aktif===t)tabel(t,d)}
-function tabel(t,d){const w=$('#isi');w.textContent='';el('h2',t);const cari=el('input');cari.placeholder='Cari…';if(t!=='PesanMasuk'&&t!=='Statistik')btn('+ Tambah',()=>ubah(t,d.kolom,{status:'Draf'}));btn('Unduh CSV (Excel)',()=>csv(t,d));btn('Cetak / PDF',()=>print());btn('Segarkan',async()=>{await ambil(t,1);buka(t)});
- const box=el('div');box.className='geser';const tb=el('table','',box),kol=d.kolom.slice(d.kolom[0]==='id'?1:0);
- const isi=()=>{tb.textContent='';const h=el('tr','',tb);kol.forEach(k=>el('th',k,h));d.baris.filter(r=>Object.values(r).join(' ').toLowerCase().includes(cari.value.toLowerCase())).forEach(r=>{const tr=el('tr','',tb);kol.forEach(k=>el('td',r[k],tr));if(t==='Statistik')return;const a=el('td','',tr);if(t==='Dokumen')btn('QR',()=>open('baca.html?dok='+r.id),a);btn('Ubah',()=>ubah(t,d.kolom,r),a);btn('Hapus',async()=>{if(confirm('Hapus data ini?')&&(await api('hapus',{tab:t,id:r.id})).ok){await ambil(t,1);buka(t)}},a)})};cari.oninput=isi;isi()}
-function ubah(t,kolom,r){$('#isi').textContent='';el('h2',t);el('p','Status: Draf/Terbit untuk konten; Baru/Ditindaklanjuti/Selesai untuk pesan.');form(kolom.slice(1).map(k=>[k,'',r[k]]),'Simpan',async row=>{if((await api('simpan',{tab:t,id:r.id,row})).ok){await ambil(t,1);buka(t);info('Tersimpan.')}});btn('Batal',()=>buka(t))}
-function csv(t,d){const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[d.kolom,...d.baris.map(r=>d.kolom.map(k=>r[k]))].map(x=>x.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download=t+'.csv';a.click()}
-async function atur(){const r=await api('pengaturan');if(!r.ok||aktif!=='Pengaturan')return;const u=Object.keys(r.umum);form([...u.map(k=>[k,'',r.umum[k]]),...Object.keys(r.ada).map(k=>[k,'password','',k+(r.ada[k]?' (tersimpan, kosongkan bila tetap)':' (belum diisi)')])],'Simpan',async v=>{const umum={},rahasia={};for(const k in v)(u.includes(k)?umum:rahasia)[k]=v[k];if((await api('simpanPengaturan',{umum,rahasia})).ok)info('Tersimpan.')});btn('Tes notifikasi',()=>api('tes'))}
-S.token?mulai():login();
-</script></body></html>
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Lupa Password Admin — MSR Kang Uchie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#08122E',
+        'on-background': '#FFFFFF',
+        'surface': '#10204A',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#162B61',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-muted': '#0B173A',
+        'on-surface-muted': '#C6D0EA',
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#14348F',
+        'on-primary-container': '#DCE1FF',
+        'gold': '#F2C14E',
+        'on-gold': '#08122E',
+        'gold-container': '#3F2E00',
+        'on-gold-container': '#FFDF9D',
+        'text-secondary': '#C6D0EA',
+        'border': '#2A3F78',
+        'border-subtle': '#1C2D59',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#F59E0B',
+        'on-warning': '#08122E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Urbanist"', 'sans-serif'],
+        'headline': ['"Urbanist"', 'sans-serif'],
+        'title': ['"Urbanist"', 'sans-serif'],
+        'body': ['"Urbanist"', 'sans-serif'],
+        'label': ['"Urbanist"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* ==========================================================================
+   MSR Kang Uchie — Day / Light Theme (Versi Siang)
+   Activated when <html data-theme="light"> is set.
+   Default (no attribute or data-theme="dark") remains Executive Modern Dark.
+   ========================================================================== */
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Base Surfaces & Text */
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-background {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .bg-background\/95 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme="light"] .bg-background\/90 {
+  background-color: rgba(248, 250, 252, 0.90) !important;
+}
+
+html[data-theme="light"] .bg-background\/80 {
+  background-color: rgba(248, 250, 252, 0.80) !important;
+}
+
+html[data-theme="light"] .bg-surface {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html[data-theme="light"] .bg-surface\/80 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .bg-surface-muted {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .bg-surface-muted\/60,
+html[data-theme="light"] .bg-surface-muted\/50 {
+  background-color: rgba(241, 245, 249, 0.75) !important;
+}
+
+/* Primary & Containers */
+html[data-theme="light"] .bg-primary-container {
+  background-color: #EEF2FF !important;
+}
+
+html[data-theme="light"] .text-on-primary-container {
+  color: #1E3A8A !important;
+}
+
+html[data-theme="light"] .bg-gold-container {
+  background-color: #FEF3C7 !important;
+}
+
+html[data-theme="light"] .text-on-gold-container {
+  color: #92400E !important;
+}
+
+/* Gold Buttons & Accents */
+html[data-theme="light"] .bg-gold {
+  background-color: #F2C14E !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .text-on-gold {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hover\:bg-on-gold-container:hover {
+  background-color: #FDE68A !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .bg-gold\/10 {
+  background-color: rgba(217, 119, 6, 0.10) !important;
+}
+
+html[data-theme="light"] .bg-gold\/15 {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+}
+
+html[data-theme="light"] .bg-gold\/20 {
+  background-color: rgba(217, 119, 6, 0.18) !important;
+}
+
+/* Text Colors (Accessible on Light) */
+html[data-theme="light"] .text-on-background,
+html[data-theme="light"] .text-on-surface,
+html[data-theme="light"] .text-on-surface-elevated {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .text-on-surface\/80 {
+  color: rgba(15, 23, 42, 0.80) !important;
+}
+
+html[data-theme="light"] .text-text-secondary,
+html[data-theme="light"] .text-on-surface-muted {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-text-secondary\/80 {
+  color: rgba(71, 85, 105, 0.85) !important;
+}
+
+html[data-theme="light"] .text-gold {
+  color: #B45309 !important;
+}
+
+html[data-theme="light"] .placeholder\:text-text-secondary\/60::placeholder {
+  color: #64748B !important;
+  opacity: 0.75;
+}
+
+/* Borders */
+html[data-theme="light"] .border-border {
+  border-color: #CBD5E1 !important;
+}
+
+html[data-theme="light"] .border-border-subtle {
+  border-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .border-gold {
+  border-color: #D97706 !important;
+}
+
+html[data-theme="light"] .border-gold\/60 {
+  border-color: rgba(217, 119, 6, 0.55) !important;
+}
+
+html[data-theme="light"] .border-gold\/40 {
+  border-color: rgba(217, 119, 6, 0.40) !important;
+}
+
+html[data-theme="light"] .border-gold\/30 {
+  border-color: rgba(217, 119, 6, 0.30) !important;
+}
+
+/* Interactive Hover & Focus States */
+html[data-theme="light"] .hover\:bg-surface:hover {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .hover\:text-on-background:hover,
+html[data-theme="light"] .hover\:text-on-surface:hover {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hover\:text-gold:hover {
+  color: #B45309 !important;
+}
+
+html[data-theme="light"] .hover\:border-gold:hover,
+html[data-theme="light"] .focus\:border-gold:focus {
+  border-color: #D97706 !important;
+}
+
+/* Subtle Card Elevation in Light Mode */
+html[data-theme="light"] .bg-surface.border.border-border {
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+}
+
+/* Form Inputs & Selects in Light Mode */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: #0F172A;
+}
+
+/* Toggle Switch Track in Light Mode */
+html[data-theme="light"] .bg-surface-elevated.border-border {
+  background-color: #E2E8F0 !important;
+}
+</style>
+  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get("theme")||localStorage.getItem("msr_theme")||"dark";document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-1.5" data-msr-controls="true">
+    <button type="button" onclick="msrToggleTheme()" data-msr-theme-btn="true" aria-label="Ganti tema Siang atau Malam" class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-label text-label-sm text-on-surface hover:border-gold transition-colors shadow-md">
+      <i data-lucide="sun" class="w-3.5 h-3.5 text-gold" aria-hidden="true"></i>
+      <span data-msr-theme-label="true">Siang</span>
+    </button>
+    <div class="inline-flex items-center rounded-full border border-border bg-surface p-0.5 shadow-md" role="group" aria-label="Pilih Bahasa">
+      <button type="button" onclick="msrSetLang(&#39;id&#39;)" data-msr-lang-btn="id" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold">ID</button>
+      <button type="button" onclick="msrSetLang(&#39;en&#39;)" data-msr-lang-btn="en" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface">EN</button>
+    </div>
+  </div>
+  <div class="min-h-[1024px] flex flex-col items-center justify-center p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <img src="images/image_1.png" alt="Logo MSR – Mandiri Sukses Reputasi Indonesia" class="w-14 h-14 rounded-full object-cover border border-gold/60 shadow-lg">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Panel Admin MSR Kang Uchie</h1>
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Akses privat pengelola konten, pesan masuk, dan laporan.</p>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="rounded-lg bg-surface border border-border p-8 shadow-2xl flex flex-col gap-6">
+
+        <!-- Step Switcher (for previewing all 4 states cleanly) -->
+        <div class="grid grid-cols-4 gap-1.5 rounded-full bg-surface-muted p-1 border border-border-subtle" role="tablist" aria-label="Tahap Autentikasi">
+          <button type="button" onclick="showStep(&#39;login&#39;, this)" class="auth-tab rounded-full bg-gold text-on-gold py-1.5 font-label text-label-sm transition-colors">Masuk</button>
+          <button type="button" onclick="showStep(&#39;forgot&#39;, this)" class="auth-tab rounded-full text-text-secondary hover:text-on-surface py-1.5 font-label text-label-sm transition-colors">Lupa</button>
+          <button type="button" onclick="showStep(&#39;otp&#39;, this)" class="auth-tab rounded-full text-text-secondary hover:text-on-surface py-1.5 font-label text-label-sm transition-colors">OTP</button>
+          <button type="button" onclick="showStep(&#39;reset&#39;, this)" class="auth-tab rounded-full text-text-secondary hover:text-on-surface py-1.5 font-label text-label-sm transition-colors">Sandi</button>
+        </div>
+
+        <!-- Step 1: Login -->
+        <form id="step-login" onsubmit="handleAuth(event, &#39;Berhasil masuk ke Dasbor Admin.&#39;)" class="auth-panel flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Masuk ke Panel Admin</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Gunakan email dan kata sandi administrator terdaftar.</p>
+          </div>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Admin</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 text-text-secondary pointer-events-none" aria-hidden="true">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </span>
+              <input type="email" required placeholder="admin@msrkanguchie.id" class="w-full rounded-DEFAULT bg-surface-muted border border-border pl-10 pr-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+              <button type="button" onclick="triggerTab(1)" class="font-label text-label-sm text-gold hover:underline">Lupa password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 text-text-secondary pointer-events-none" aria-hidden="true">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </span>
+              <input id="loginPass" type="password" required placeholder="Minimal 8 karakter" class="w-full rounded-DEFAULT bg-surface-muted border border-border pl-10 pr-11 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+              <button type="button" onclick="togglePass(&#39;loginPass&#39;)" aria-label="Tampilkan atau sembunyikan password" class="absolute right-3 text-text-secondary hover:text-on-surface">
+                <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" class="w-full rounded-full bg-gold text-on-gold py-3.5 font-label text-label-lg hover:bg-on-gold-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+            <span data-design-text-token="label-lg">Masuk ke Dasbor</span>
+          </button>
+        </form>
+
+        <!-- Step 2: Lupa Password (Kirim OTP) -->
+        <form id="step-forgot" hidden onsubmit="handleAuth(event, &#39;Jika email terdaftar, kode OTP 6 digit telah dikirim.&#39;)" class="auth-panel flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Lupa Password</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Masukkan email terdaftar untuk menerima kode OTP 6 digit (berlaku 10 menit).</p>
+          </div>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Terdaftar</span>
+            <input type="email" required placeholder="admin@msrkanguchie.id" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+          </label>
+
+          <button type="submit" class="w-full rounded-full bg-gold text-on-gold py-3.5 font-label text-label-lg hover:bg-on-gold-container transition-colors">
+            <span data-design-text-token="label-lg">Kirim Kode OTP</span>
+          </button>
+          <button type="button" onclick="triggerTab(0)" class="w-full rounded-full border border-border bg-surface-muted text-on-surface py-3 font-label text-label-lg hover:border-gold transition-colors">
+            <span data-design-text-token="label-lg">Kembali ke Halaman Masuk</span>
+          </button>
+        </form>
+
+        <!-- Step 3: Verifikasi 6-Digit OTP -->
+        <form id="step-otp" hidden onsubmit="handleAuth(event, &#39;Kode OTP terverifikasi. Silakan buat password baru.&#39;)" class="auth-panel flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Verifikasi Kode OTP</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Masukkan 6 digit kode OTP sekali pakai. Maksimal 5 kali percobaan.</p>
+          </div>
+
+          <div class="grid grid-cols-6 gap-2">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 1" value="4" class="h-12 text-center rounded-DEFAULT bg-surface-muted border border-border font-mono text-title-lg text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 2" value="8" class="h-12 text-center rounded-DEFAULT bg-surface-muted border border-border font-mono text-title-lg text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 3" value="2" class="h-12 text-center rounded-DEFAULT bg-surface-muted border border-border font-mono text-title-lg text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 4" placeholder="•" class="h-12 text-center rounded-DEFAULT bg-surface-muted border border-border font-mono text-title-lg text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 5" placeholder="•" class="h-12 text-center rounded-DEFAULT bg-surface-muted border border-border font-mono text-title-lg text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 6" placeholder="•" class="h-12 text-center rounded-DEFAULT bg-surface-muted border border-border font-mono text-title-lg text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between font-label text-label-sm text-text-secondary">
+            <span>Berlaku: <strong class="font-mono text-gold tabular-nums">09:42</strong></span>
+            <button type="button" class="text-gold hover:underline">Kirim Ulang (Jeda 60d)</button>
+          </div>
+
+          <button type="submit" class="w-full rounded-full bg-gold text-on-gold py-3.5 font-label text-label-lg hover:bg-on-gold-container transition-colors">
+            <span data-design-text-token="label-lg">Verifikasi OTP</span>
+          </button>
+        </form>
+
+        <!-- Step 4: Password Baru -->
+        <form id="step-reset" hidden onsubmit="handleAuth(event, &#39;Password berhasil diperbarui. Semua sesi lama telah diakhiri.&#39;)" class="auth-panel flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Buat Password Baru</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Minimal 8 karakter. Setelah disimpan, notifikasi keamanan akan dikirim ke email Anda.</p>
+          </div>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password Baru</span>
+            <input type="password" minlength="8" required placeholder="Minimal 8 karakter" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Konfirmasi Password Baru</span>
+            <input type="password" minlength="8" required placeholder="Ulangi password baru" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+          </label>
+
+          <button type="submit" class="w-full rounded-full bg-gold text-on-gold py-3.5 font-label text-label-lg hover:bg-on-gold-container transition-colors">
+            <span data-design-text-token="label-lg">Simpan Password Baru</span>
+          </button>
+        </form>
+
+        <!-- Neutral Status Banner -->
+        <div id="authNotice" hidden role="status" class="rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-3 font-label text-label-sm flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-gold shrink-0" aria-hidden="true"></i>
+          <span id="authNoticeText">Status autentikasi.</span>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="#beranda" class="inline-flex items-center gap-1.5 font-label text-label-sm text-text-secondary hover:text-gold">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Kembali ke Situs Publik MSR Kang Uchie</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showStep(step, btn) {
+      document.querySelectorAll('.auth-panel').forEach(p => { p.hidden = true; });
+      document.getElementById('step-' + step).hidden = false;
+      document.querySelectorAll('.auth-tab').forEach(t => {
+        t.classList.remove('bg-gold', 'text-on-gold');
+        t.classList.add('text-text-secondary');
+      });
+      btn.classList.remove('text-text-secondary');
+      btn.classList.add('bg-gold', 'text-on-gold');
+      document.getElementById('authNotice').hidden = true;
+    }
+
+    function triggerTab(index) {
+      const tabs = document.querySelectorAll('.auth-tab');
+      if (tabs[index]) tabs[index].click();
+    }
+
+    function togglePass(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleAuth(e, msg) {
+      e.preventDefault();
+      const notice = document.getElementById('authNotice');
+      document.getElementById('authNoticeText').textContent = msg;
+      notice.hidden = false;
+    }
+  </script>
+
+  <script>
+    (function() {
+      const MSR_DICT = {"Login & Lupa Password Admin — MSR Kang Uchie":"Admin Login & Forgot Password — MSR Kang Uchie","Panel Admin":"Admin Panel","Dasbor":"Dashboard","Semua":"All","Status":"Status","Baru":"New","Panel Admin MSR Kang Uchie":"MSR Kang Uchie Admin Panel","Panel Admin MSR":"MSR Admin Panel","Akses privat pengelola konten, pesan masuk, dan laporan.":"Private access for content management, inbox, and reports.","Masuk":"Sign In","Lupa":"Forgot","Sandi":"Reset","Masuk ke Panel Admin":"Sign In to Admin Panel","Gunakan email dan kata sandi administrator terdaftar.":"Use your registered administrator email and password.","Email Admin":"Admin Email","Lupa password?":"Forgot password?","Masuk ke Dasbor":"Sign In to Dashboard","Lupa Password":"Forgot Password","Masukkan email terdaftar untuk menerima kode OTP 6 digit (berlaku 10 menit).":"Enter your registered email to receive a 6-digit OTP code (valid for 10 minutes).","Email Terdaftar":"Registered Email","Kirim Kode OTP":"Send OTP Code","Kembali ke Halaman Masuk":"Back to Sign In","Verifikasi Kode OTP":"Verify OTP Code","Masukkan 6 digit kode OTP sekali pakai. Maksimal 5 kali percobaan.":"Enter the 6-digit one-time OTP code. Maximum 5 attempts.","Masukkan 6 digit kode OTP sekali pakai.":"Enter the 6-digit one-time OTP code.","Berlaku:":"Expires in:","Kirim Ulang (Jeda 60d)":"Resend (60s cooldown)","Verifikasi OTP":"Verify OTP","Buat Password Baru":"Create New Password","Minimal 8 karakter. Setelah disimpan, notifikasi keamanan akan dikirim ke email Anda.":"Minimum 8 characters. Once saved, a security notification will be sent to your email.","Minimal 8 karakter.":"Minimum 8 characters.","Password Baru":"New Password","Konfirmasi Password Baru":"Confirm New Password","Konfirmasi Password":"Confirm Password","Simpan Password Baru":"Save New Password","Status autentikasi.":"Authentication status.","Kembali ke Situs Publik MSR Kang Uchie":"Back to MSR Kang Uchie Public Site","Kembali ke Situs Publik":"Back to Public Site"};
+      const MSR_PLACEHOLDERS = {"Minimal 8 karakter":"Minimum 8 characters","Ulangi password baru":"Repeat new password"};
+      const MSR_REV_DICT = {};
+      for (const [k, v] of Object.entries(MSR_DICT)) MSR_REV_DICT[v] = k;
+      const MSR_REV_PH = {};
+      for (const [k, v] of Object.entries(MSR_PLACEHOLDERS)) MSR_REV_PH[v] = k;
+
+      function decodeEntities(str) {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = str;
+        return txt.value;
+      }
+
+      const NORM_DICT = {};
+      for (const [k, v] of Object.entries(MSR_DICT)) {
+        NORM_DICT[decodeEntities(k).replace(/\s+/g, ' ').trim()] = decodeEntities(v);
+      }
+      const NORM_REV_DICT = {};
+      for (const [k, v] of Object.entries(NORM_DICT)) {
+        NORM_REV_DICT[v] = k;
+      }
+
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('msr_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+        document.querySelectorAll('[data-msr-theme-btn]').forEach(btn => {
+          btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+          const icon = btn.querySelector('[data-lucide]');
+          if (icon) icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+          const lbl = btn.querySelector('[data-msr-theme-label]');
+          if (lbl) {
+            lbl.textContent = isLight
+              ? (lang === 'en' ? 'Night' : 'Malam')
+              : (lang === 'en' ? 'Day' : 'Siang');
+          }
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function applyLang(lang) {
+        const isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'id';
+        try { localStorage.setItem('msr_lang', isEn ? 'en' : 'id'); } catch (e) {}
+
+        // Translate title
+        const curTitle = document.title.replace(/\s+/g, ' ').trim();
+        if (isEn && NORM_DICT[curTitle]) document.title = NORM_DICT[curTitle];
+        else if (!isEn && NORM_REV_DICT[curTitle]) document.title = NORM_REV_DICT[curTitle];
+
+        // Walk text nodes (skip script, style, and controls)
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || p.closest('[data-msr-controls]')) return NodeFilter.FILTER_REJECT;
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        for (const node of nodes) {
+          const raw = node.nodeValue;
+          const norm = raw.replace(/\s+/g, ' ').trim();
+          if (isEn && NORM_DICT[norm]) {
+            const lead = raw.match(/^\s*/)[0];
+            const trail = raw.match(/\s*$/)[0];
+            node.nodeValue = lead + NORM_DICT[norm] + trail;
+          } else if (!isEn && NORM_REV_DICT[norm]) {
+            const lead = raw.match(/^\s*/)[0];
+            const trail = raw.match(/\s*$/)[0];
+            node.nodeValue = lead + NORM_REV_DICT[norm] + trail;
+          }
+        }
+
+        // Translate placeholders
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+          const ph = el.getAttribute('placeholder');
+          if (isEn && MSR_PLACEHOLDERS[ph]) el.setAttribute('placeholder', MSR_PLACEHOLDERS[ph]);
+          else if (!isEn && MSR_REV_PH[ph]) el.setAttribute('placeholder', MSR_REV_PH[ph]);
+        });
+
+        // Update ID/EN buttons
+        document.querySelectorAll('[data-msr-lang-btn]').forEach(btn => {
+          const active = btn.getAttribute('data-msr-lang-btn') === (isEn ? 'en' : 'id');
+          btn.className = active
+            ? 'rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold'
+            : 'rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface';
+        });
+        document.querySelectorAll('[data-msr-lang-pill]').forEach(btn => {
+          btn.textContent = isEn ? 'EN' : 'ID';
+        });
+
+        // Refresh theme button label for new language
+        applyTheme(document.documentElement.dataset.theme || 'dark');
+      }
+
+      window.msrToggleTheme = function() {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.msrSetLang = function(lang) {
+        applyLang(lang);
+      };
+      window.msrToggleLang = function() {
+        applyLang(document.documentElement.lang === 'en' ? 'id' : 'en');
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        let initTheme = params.get('theme');
+        if (!initTheme) {
+          try { initTheme = localStorage.getItem('msr_theme') || 'dark'; } catch (e) { initTheme = 'dark'; }
+        }
+        let initLang = params.get('lang');
+        if (!initLang) {
+          try { initLang = localStorage.getItem('msr_lang') || 'id'; } catch (e) { initLang = 'id'; }
+        }
+        applyTheme(initTheme);
+        if (initLang === 'en') applyLang('en');
+      });
+    })();
+  </script>
+
+
+</body></html>
