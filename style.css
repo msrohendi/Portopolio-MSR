@@ -1,0 +1,27 @@
+:root{--bg:#08122E;--kartu:#10204A;--naik:#162B61;--teks:#fff;--redup:#C6D0EA;--garis:#2A3F78;--emas:#F2C14E}
+:root[data-tema=siang],[data-tema=siang]{--bg:#F7F9FF;--kartu:#fff;--naik:#EDF1FF;--teks:#08122E;--redup:#4A5578;--garis:#D9E1F5;--emas:#8A6100}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--teks);font:16px/1.6 Urbanist,sans-serif}[hidden]{display:none!important}
+a{color:var(--emas);text-decoration:none}:focus-visible{outline:2px solid var(--emas);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--garis)}.bar,main,footer{max-width:1240px;margin:auto;padding:0 24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}.merek{display:flex;align-items:center;gap:12px;color:var(--teks);font-weight:700;line-height:1.3}.merek img{width:44px;height:44px;border-radius:50%;border:1px solid var(--emas)}.merek small{display:block;color:var(--redup);font-weight:400}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--redup);font-weight:700;font-size:14px}nav a:hover{color:var(--emas)}.alat{display:flex;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;background:var(--kartu);color:var(--teks);border:1px solid var(--garis);border-radius:999px;padding:6px 14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid #F2C14E;background:#F2C14E;color:#08122E;font-weight:700}.btn.kedua{background:var(--kartu);border-color:var(--garis);color:var(--teks)}.btn.wa{background:#15803D;border-color:#15803D;color:#fff}
+section{padding:56px 0;border-bottom:1px solid var(--garis)}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;background:radial-gradient(circle at 80% 30%,#1D4ED833,transparent 55%)}
+h1{font-size:52px;line-height:1.15;letter-spacing:-.75px;margin:16px 0}h1 span{display:block;color:var(--emas)}h2{font-size:36px;line-height:1.25;margin:0 0 24px}
+.lead,.kartu p{color:var(--redup)}.lead{font-size:18px}.pil{display:inline-block;background:var(--kartu);border:1px solid var(--garis);border-radius:999px;padding:6px 16px;font-size:13px;color:var(--redup)}
+.eyebrow{color:var(--emas);text-transform:uppercase;letter-spacing:1px;font-size:13px;font-weight:700;margin:0}.aksi{display:flex;flex-wrap:wrap;gap:12px}
+.bingkai{margin:0;padding:12px;background:var(--kartu);border:1px solid var(--garis);border-radius:24px}.bingkai img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:24px;transition:.2s}.grid .kartu:hover{background:var(--naik);transform:translateY(-3px)}
+.ikon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#14348F;color:#F2C14E}.chip{display:inline-block;background:#14348F;color:#DCE1FF;border-radius:999px;padding:2px 12px;font-size:12px}.kartu small{display:block;color:var(--redup)}
+#bisnis{text-align:center}.kontak{display:grid;grid-template-columns:5fr 7fr;gap:40px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}label{display:grid;gap:4px;font-weight:700;font-size:14px}.penuh{grid-column:1/-1}
+input,select,textarea{font:inherit;width:100%;min-width:0;padding:12px;border-radius:8px;border:1px solid var(--garis);background:var(--bg);color:var(--teks)}.jebakan{position:absolute;left:-9999px}
+footer{padding-top:24px;padding-bottom:24px;text-align:center;color:var(--redup)}#sosial{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;text-transform:capitalize}
+main>nav{padding:16px 0}main>form{max-width:560px;grid-template-columns:1fr}
+#menu.alat,.alat #menu{display:none}
+@media(max-width:1100px){.alat #menu{display:block}.cta{display:none!important}.bar{flex-wrap:wrap}#nav{display:none;order:3;width:100%;flex-direction:column;padding-bottom:16px}#nav.buka{display:flex}}
+@media(max-width:800px){.hero,.kontak{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:26px}section{padding:32px 0}.aksi .btn{width:100%}}
+@media(max-width:520px){form{grid-template-columns:1fr}.merek small{display:none}.bar{padding:0 16px}}
+#isi form{grid-template-columns:1fr;max-width:560px}
