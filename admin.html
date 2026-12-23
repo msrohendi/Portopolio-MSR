@@ -355,26 +355,30 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
 
         <!-- Nav Links -->
         <nav aria-label="Navigasi Admin" class="flex flex-col gap-2">
-          <a href="#dasbor" onclick="showDashboard();return false;" class="flex items-center gap-3 rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-lg">
-            <i data-lucide="layout-dashboard" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+        <!-- <a href="#dasbor" onclick="showDashboard();return false;" class="flex items-center gap-3 rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-lg"-->
+          <a href="#dasbor/" onclick="navigateAdmin(&quot;dasbor&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-lg">
+          
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-gold" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Dasbor</span>
           </a>
-          <a href="#kelola-konten" onclick="showLegacy(&quot;Portofolio&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+          <!--<a href="#kelola-konten" onclick="showLegacy(&quot;Portofolio&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">-->
+          <a href="#kelola-konten/" onclick="navigateAdmin(&quot;kelola-konten&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
             <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Kelola Konten</span>
           </a>
-          <a href="#pesan-masuk" onclick="showLegacy(&quot;PesanMasuk&quot;);return false;" class="flex items-center justify-between rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+          <!--<a href="#pesan-masuk" onclick="showLegacy(&quot;PesanMasuk&quot;);return false;" class="flex items-center justify-between rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">-->
+          <a href="#pesan-masuk/" onclick="navigateAdmin(&quot;pesan-masuk&quot;);return false;" class="flex items-center justify-between rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
             <span class="flex items-center gap-3">
               <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
               <span data-design-text-token="label-lg">Pesan Masuk</span>
             </span>
             <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-gold text-on-gold font-mono text-label-sm tabular-nums">3</span>
           </a>
-          <a href="#laporan" onclick="showLegacy(&quot;Statistik&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+          <a href="#laporan" onclick="navigateAdmin(&quot;Statistik&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
             <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Laporan &amp; Pengaturan</span>
           </a>
-          <a href="#pengaturan" onclick="showLegacy(&quot;Pengaturan&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+          <a href="#pengaturan" onclick="navigateAdmin(&quot;Pengaturan&quot;);return false;" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
             <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Pengaturan</span>
           </a>
@@ -415,7 +419,8 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
               <button type="button" onclick="msrSetLang(&#39;en&#39;)" data-msr-lang-btn="en" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface">EN</button>
             </div>
           </div>
-          <button type="button" onclick="showLegacy(&quot;Portofolio&quot;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:bg-on-gold-container transition-colors">
+          <button type="button" onclick="navigateAdmin(&quot;kelola-konten&quot;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:bg-on-gold-container transition-colors">
+          <!-- <button type="button" onclick="showLegacy(&quot;Portofolio&quot;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:bg-on-gold-container transition-colors"> -->
             <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
             <span data-design-text-token="label-lg">Tambah Konten</span>
           </button>
@@ -775,13 +780,17 @@ function lupa(){
    $('#otpForm').onsubmit=async ev=>{ev.preventDefault();const x=Object.fromEntries(new FormData(ev.currentTarget));const rr=await api('reset',{...d,...x});if(rr.ok){authMessage('Password berhasil diubah. Silakan login kembali.');setTimeout(()=>location.reload(),1200)}};
  }};
 }
+   
 function mulai(){
- $('#authView').hidden=true;$('#legacyView').hidden=true;$('#appView').hidden=false;
+ 
+$('#authView').hidden=true;$('#legacyView').hidden=true;$('#appView').hidden=false;
+ $('#authView').hidden=true;
  if(window.lucide) lucide.createIcons();
 }
 function showDashboard(){$('#appView').hidden=false;$('#legacyView').hidden=true;if(window.lucide)lucide.createIcons();}
 function showLegacy(tab='Portofolio'){
- $('#appView').hidden=true;$('#legacyView').hidden=false;
+ $('#appView').hidden=true;$('#legacyView').hidden=false; -->
+  + routeAdminHash();
  const m=$('#menu');m.textContent='';
  ['Ringkasan','Pengalaman','Portofolio','Publikasi','Kegiatan','Artikel','Sertifikat','Dokumen','PesanMasuk','Statistik','Pengaturan'].forEach(t=>btn(t,()=>buka(t),m));
  btn('Keluar',logoutAdmin,m); buka(tab);
