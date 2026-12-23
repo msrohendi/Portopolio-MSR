@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan &amp; Pengaturan Admin — MSR Kang Uchie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#08122E',
+        'on-background': '#FFFFFF',
+        'surface': '#10204A',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#162B61',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-muted': '#0B173A',
+        'on-surface-muted': '#C6D0EA',
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#14348F',
+        'on-primary-container': '#DCE1FF',
+        'gold': '#F2C14E',
+        'on-gold': '#08122E',
+        'gold-container': '#3F2E00',
+        'on-gold-container': '#FFDF9D',
+        'text-secondary': '#C6D0EA',
+        'border': '#2A3F78',
+        'border-subtle': '#1C2D59',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#F59E0B',
+        'on-warning': '#08122E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Urbanist"', 'sans-serif'],
+        'headline': ['"Urbanist"', 'sans-serif'],
+        'title': ['"Urbanist"', 'sans-serif'],
+        'body': ['"Urbanist"', 'sans-serif'],
+        'label': ['"Urbanist"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* ==========================================================================
+   MSR Kang Uchie — Day / Light Theme (Versi Siang)
+   Activated when <html data-theme="light"> is set.
+   Default (no attribute or data-theme="dark") remains Executive Modern Dark.
+   ========================================================================== */
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Base Surfaces & Text */
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-background {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .bg-background\/95 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme="light"] .bg-background\/90 {
+  background-color: rgba(248, 250, 252, 0.90) !important;
+}
+
+html[data-theme="light"] .bg-background\/80 {
+  background-color: rgba(248, 250, 252, 0.80) !important;
+}
+
+html[data-theme="light"] .bg-surface {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html[data-theme="light"] .bg-surface\/80 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .bg-surface-muted {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .bg-surface-muted\/60,
+html[data-theme="light"] .bg-surface-muted\/50 {
+  background-color: rgba(241, 245, 249, 0.75) !important;
+}
+
+/* Primary & Containers */
+html[data-theme="light"] .bg-primary-container {
+  background-color: #EEF2FF !important;
+}
+
+html[data-theme="light"] .text-on-primary-container {
+  color: #1E3A8A !important;
+}
+
+html[data-theme="light"] .bg-gold-container {
+  background-color: #FEF3C7 !important;
+}
+
+html[data-theme="light"] .text-on-gold-container {
+  color: #92400E !important;
+}
+
+/* Gold Buttons & Accents */
+html[data-theme="light"] .bg-gold {
+  background-color: #F2C14E !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .text-on-gold {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hover\:bg-on-gold-container:hover {
+  background-color: #FDE68A !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .bg-gold\/10 {
+  background-color: rgba(217, 119, 6, 0.10) !important;
+}
+
+html[data-theme="light"] .bg-gold\/15 {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+}
+
+html[data-theme="light"] .bg-gold\/20 {
+  background-color: rgba(217, 119, 6, 0.18) !important;
+}
+
+/* Text Colors (Accessible on Light) */
+html[data-theme="light"] .text-on-background,
+html[data-theme="light"] .text-on-surface,
+html[data-theme="light"] .text-on-surface-elevated {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .text-on-surface\/80 {
+  color: rgba(15, 23, 42, 0.80) !important;
+}
+
+html[data-theme="light"] .text-text-secondary,
+html[data-theme="light"] .text-on-surface-muted {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-text-secondary\/80 {
+  color: rgba(71, 85, 105, 0.85) !important;
+}
+
+html[data-theme="light"] .text-gold {
+  color: #B45309 !important;
+}
+
+html[data-theme="light"] .placeholder\:text-text-secondary\/60::placeholder {
+  color: #64748B !important;
+  opacity: 0.75;
+}
+
+/* Borders */
+html[data-theme="light"] .border-border {
+  border-color: #CBD5E1 !important;
+}
+
+html[data-theme="light"] .border-border-subtle {
+  border-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .border-gold {
+  border-color: #D97706 !important;
+}
+
+html[data-theme="light"] .border-gold\/60 {
+  border-color: rgba(217, 119, 6, 0.55) !important;
+}
+
+html[data-theme="light"] .border-gold\/40 {
+  border-color: rgba(217, 119, 6, 0.40) !important;
+}
+
+html[data-theme="light"] .border-gold\/30 {
+  border-color: rgba(217, 119, 6, 0.30) !important;
+}
+
+/* Interactive Hover & Focus States */
+html[data-theme="light"] .hover\:bg-surface:hover {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .hover\:text-on-background:hover,
+html[data-theme="light"] .hover\:text-on-surface:hover {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hover\:text-gold:hover {
+  color: #B45309 !important;
+}
+
+html[data-theme="light"] .hover\:border-gold:hover,
+html[data-theme="light"] .focus\:border-gold:focus {
+  border-color: #D97706 !important;
+}
+
+/* Subtle Card Elevation in Light Mode */
+html[data-theme="light"] .bg-surface.border.border-border {
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+}
+
+/* Form Inputs & Selects in Light Mode */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: #0F172A;
+}
+
+/* Toggle Switch Track in Light Mode */
+html[data-theme="light"] .bg-surface-elevated.border-border {
+  background-color: #E2E8F0 !important;
+}
+</style>
+  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get("theme")||localStorage.getItem("msr_theme")||"dark";document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-muted border-r border-border flex flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3">
+          <img src="images/image_1.png" alt="Logo MSR – Mandiri Sukses Reputasi Indonesia" class="w-10 h-10 rounded-full object-cover border border-gold/60 shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Panel Admin</span>
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">MSR Kang Uchie</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-2">
+          <a href="#dasbor" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dasbor</span>
+          </a>
+          <a href="#kelola-konten" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+            <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Kelola Konten</span>
+          </a>
+          <a href="#pesan-masuk" class="flex items-center justify-between rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
+            <span class="flex items-center gap-3">
+              <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Pesan Masuk</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-gold text-on-gold font-mono text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#laporan" class="flex items-center gap-3 rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-lg">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Laporan &amp; Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-6 border-t border-border-subtle">
+        <a href="#beranda" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-gold px-4 py-2 font-label text-label-sm transition-colors">
+          <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Lihat Situs Publik</span>
+        </a>
+        <button type="button" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm transition-colors text-left">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Keluar Sesi</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-20 border-b border-border-subtle px-8 flex items-center justify-between gap-4 bg-background">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Laporan &amp; Pengaturan</h1>
+          <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Unduh rekap statistik &amp; pesan, serta perbarui informasi profil publik.</p>
+        </div>
+        <div class="flex items-center gap-4">
+
+          <div class="flex items-center gap-1.5" data-msr-controls="true">
+            <button type="button" onclick="msrToggleTheme()" data-msr-theme-btn="true" aria-label="Ganti tema Siang atau Malam" class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-label text-label-sm text-on-surface hover:border-gold transition-colors">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-gold" aria-hidden="true"></i>
+              <span data-msr-theme-label="true">Siang</span>
+            </button>
+            <div class="inline-flex items-center rounded-full border border-border bg-surface p-0.5" role="group" aria-label="Pilih Bahasa">
+              <button type="button" onclick="msrSetLang(&#39;id&#39;)" data-msr-lang-btn="id" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold">ID</button>
+              <button type="button" onclick="msrSetLang(&#39;en&#39;)" data-msr-lang-btn="en" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface">EN</button>
+            </div>
+          </div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center">
+            <i data-lucide="user" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+          </div>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">M. Sanusi Rohendi</span>
+        </div>
+      </div>
+      </header>
+
+      <main class="p-8 flex flex-col gap-8">
+        <!-- Export & Date Filter Section -->
+        <section class="rounded-lg bg-surface border border-border p-6 shadow-lg flex flex-col gap-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Ekspor Laporan Aktivitas</h2>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Pilih rentang tanggal untuk mengunduh rekap kunjungan, unduhan CV, dan pesan masuk.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-muted text-on-surface px-5 py-2.5 font-label text-label-lg hover:border-gold">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                <span>Ekspor Excel</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:bg-on-gold-container">
+                <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Ekspor PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-border-subtle">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary">Dari Tanggal</span>
+              <input type="date" value="2026-12-01" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-3.5 py-2.5 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary">Sampai Tanggal</span>
+              <input type="date" value="2026-12-23" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-3.5 py-2.5 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary">Jenis Data</span>
+              <select class="w-full rounded-DEFAULT bg-surface-muted border border-border px-3.5 py-2.5 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                <option>Semua Ringkasan</option>
+                <option>Pesan Masuk</option>
+                <option>Statistik Kunjungan &amp; CV</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Profile Settings Section -->
+        <section class="rounded-lg bg-surface border border-border p-6 shadow-lg flex flex-col gap-6">
+          <div class="border-b border-border-subtle pb-4">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Pengaturan Profil &amp; Identitas Publik</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Perubahan di sini langsung memperbarui tab Profil pada Google Sheets.</p>
+          </div>
+
+          <form class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-on-surface">Nama Tampil</span>
+              <input type="text" value="M. Sanusi Rohendi" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-on-surface">Merek Personal</span>
+              <input type="text" value="MSR – MSR Kang Uchie" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-on-surface">Email Publik</span>
+              <input type="email" value="kontak@msrkanguchie.id" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-on-surface">Nomor WhatsApp Resmi</span>
+              <input type="tel" value="6281200000000" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+            </label>
+            <label class="md:col-span-2 flex flex-col gap-2">
+              <span class="font-label text-label-lg text-on-surface">Tagline Hero</span>
+              <textarea rows="2" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">Auditor, Praktisi Manajemen Risiko, Widyaiswara, dan Fasilitator.</textarea>
+            </label>
+
+            <div class="md:col-span-2 flex items-center justify-end gap-3 pt-2">
+              <button type="button" class="rounded-full bg-gold text-on-gold px-7 py-3 font-label text-label-lg hover:bg-on-gold-container transition-colors">Simpan Pengaturan</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const MSR_DICT = {"Laporan & Pengaturan Admin — MSR Kang Uchie":"Admin Reports & Settings — MSR Kang Uchie","Pengaturan Admin — MSR Kang Uchie":"Admin Settings — MSR Kang Uchie","Panel Admin":"Admin Panel","Dasbor":"Dashboard","Kelola Konten":"Manage Content","Pesan Masuk":"Inbox","Laporan & Pengaturan":"Reports & Settings","Pengaturan":"Settings","Lihat Situs Publik":"View Public Site","Keluar Sesi":"Sign Out","Semua":"All","Manajemen Risiko":"Risk Management","Nomor WhatsApp":"WhatsApp Number","Lihat":"View","Kunjungan":"Visits","Tanggal":"Date","Unduh rekap statistik & pesan, serta perbarui informasi profil publik.":"Download statistics & message recaps, and update public profile information.","Ekspor Laporan Aktivitas":"Export Activity Report","Pilih rentang tanggal untuk mengunduh rekap kunjungan, unduhan CV, dan pesan masuk.":"Select a date range to download visit, CV download, and inbox message recaps.","Ekspor Excel":"Export Excel","Ekspor PDF":"Export PDF","Dari Tanggal":"From Date","Sampai Tanggal":"To Date","Jenis Data":"Data Type","Semua Ringkasan":"All Summaries","Statistik Kunjungan & CV":"Visit & CV Statistics","Pengaturan Profil & Identitas Publik":"Profile & Public Identity Settings","Perubahan di sini langsung memperbarui tab Profil pada Google Sheets.":"Changes here directly update the Profile tab in Google Sheets.","Nama Tampil":"Display Name","Merek Personal":"Personal Brand","Email Publik":"Public Email","Nomor WhatsApp Resmi":"Official WhatsApp Number","Tagline Hero":"Hero Tagline","Auditor, Praktisi Manajemen Risiko, Widyaiswara, dan Fasilitator.":"Auditor, Risk Management Practitioner, Widyaiswara, and Facilitator.","Simpan Pengaturan":"Save Settings","Masuk":"Sign In"};
+      const MSR_PLACEHOLDERS = {};
+      const MSR_REV_DICT = {};
+      for (const [k, v] of Object.entries(MSR_DICT)) MSR_REV_DICT[v] = k;
+      const MSR_REV_PH = {};
+      for (const [k, v] of Object.entries(MSR_PLACEHOLDERS)) MSR_REV_PH[v] = k;
+
+      function decodeEntities(str) {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = str;
+        return txt.value;
+      }
+
+      const NORM_DICT = {};
+      for (const [k, v] of Object.entries(MSR_DICT)) {
+        NORM_DICT[decodeEntities(k).replace(/\s+/g, ' ').trim()] = decodeEntities(v);
+      }
+      const NORM_REV_DICT = {};
+      for (const [k, v] of Object.entries(NORM_DICT)) {
+        NORM_REV_DICT[v] = k;
+      }
+
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('msr_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+        document.querySelectorAll('[data-msr-theme-btn]').forEach(btn => {
+          btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+          const icon = btn.querySelector('[data-lucide]');
+          if (icon) icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+          const lbl = btn.querySelector('[data-msr-theme-label]');
+          if (lbl) {
+            lbl.textContent = isLight
+              ? (lang === 'en' ? 'Night' : 'Malam')
+              : (lang === 'en' ? 'Day' : 'Siang');
+          }
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function applyLang(lang) {
+        const isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'id';
+        try { localStorage.setItem('msr_lang', isEn ? 'en' : 'id'); } catch (e) {}
+
+        // Translate title
+        const curTitle = document.title.replace(/\s+/g, ' ').trim();
+        if (isEn && NORM_DICT[curTitle]) document.title = NORM_DICT[curTitle];
+        else if (!isEn && NORM_REV_DICT[curTitle]) document.title = NORM_REV_DICT[curTitle];
+
+        // Walk text nodes (skip script, style, and controls)
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || p.closest('[data-msr-controls]')) return NodeFilter.FILTER_REJECT;
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        for (const node of nodes) {
+          const raw = node.nodeValue;
+          const norm = raw.replace(/\s+/g, ' ').trim();
+          if (isEn && NORM_DICT[norm]) {
+            const lead = raw.match(/^\s*/)[0];
+            const trail = raw.match(/\s*$/)[0];
+            node.nodeValue = lead + NORM_DICT[norm] + trail;
+          } else if (!isEn && NORM_REV_DICT[norm]) {
+            const lead = raw.match(/^\s*/)[0];
+            const trail = raw.match(/\s*$/)[0];
+            node.nodeValue = lead + NORM_REV_DICT[norm] + trail;
+          }
+        }
+
+        // Translate placeholders
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+          const ph = el.getAttribute('placeholder');
+          if (isEn && MSR_PLACEHOLDERS[ph]) el.setAttribute('placeholder', MSR_PLACEHOLDERS[ph]);
+          else if (!isEn && MSR_REV_PH[ph]) el.setAttribute('placeholder', MSR_REV_PH[ph]);
+        });
+
+        // Update ID/EN buttons
+        document.querySelectorAll('[data-msr-lang-btn]').forEach(btn => {
+          const active = btn.getAttribute('data-msr-lang-btn') === (isEn ? 'en' : 'id');
+          btn.className = active
+            ? 'rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold'
+            : 'rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface';
+        });
+        document.querySelectorAll('[data-msr-lang-pill]').forEach(btn => {
+          btn.textContent = isEn ? 'EN' : 'ID';
+        });
+
+        // Refresh theme button label for new language
+        applyTheme(document.documentElement.dataset.theme || 'dark');
+      }
+
+      window.msrToggleTheme = function() {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.msrSetLang = function(lang) {
+        applyLang(lang);
+      };
+      window.msrToggleLang = function() {
+        applyLang(document.documentElement.lang === 'en' ? 'id' : 'en');
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        let initTheme = params.get('theme');
+        if (!initTheme) {
+          try { initTheme = localStorage.getItem('msr_theme') || 'dark'; } catch (e) { initTheme = 'dark'; }
+        }
+        let initLang = params.get('lang');
+        if (!initLang) {
+          try { initLang = localStorage.getItem('msr_lang') || 'id'; } catch (e) { initLang = 'id'; }
+        }
+        applyTheme(initTheme);
+        if (initLang === 'en') applyLang('en');
+      });
+    })();
+  </script>
+
+
+</body></html>
