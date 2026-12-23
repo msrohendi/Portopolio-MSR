@@ -1,0 +1,1137 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — MSR Kang Uchie | M. Sanusi Rohendi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f893d125e801dc94===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#08122E',
+        'on-background': '#FFFFFF',
+        'surface': '#10204A',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#162B61',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-muted': '#0B173A',
+        'on-surface-muted': '#C6D0EA',
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#14348F',
+        'on-primary-container': '#DCE1FF',
+        'gold': '#F2C14E',
+        'on-gold': '#08122E',
+        'gold-container': '#3F2E00',
+        'on-gold-container': '#FFDF9D',
+        'text-secondary': '#C6D0EA',
+        'border': '#2A3F78',
+        'border-subtle': '#1C2D59',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#F59E0B',
+        'on-warning': '#08122E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Urbanist"', 'sans-serif'],
+        'headline': ['"Urbanist"', 'sans-serif'],
+        'title': ['"Urbanist"', 'sans-serif'],
+        'body': ['"Urbanist"', 'sans-serif'],
+        'label': ['"Urbanist"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="46895d2802940b40===../../theme-light.css">/* ==========================================================================
+   MSR Kang Uchie — Day / Light Theme (Versi Siang)
+   Activated when <html data-theme="light"> is set.
+   Default (no attribute or data-theme="dark") remains Executive Modern Dark.
+   ========================================================================== */
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Base Surfaces & Text */
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-background {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .bg-background\/95 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme="light"] .bg-background\/90 {
+  background-color: rgba(248, 250, 252, 0.90) !important;
+}
+
+html[data-theme="light"] .bg-background\/80 {
+  background-color: rgba(248, 250, 252, 0.80) !important;
+}
+
+html[data-theme="light"] .bg-surface {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html[data-theme="light"] .bg-surface\/80 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .bg-surface-muted {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .bg-surface-muted\/60,
+html[data-theme="light"] .bg-surface-muted\/50 {
+  background-color: rgba(241, 245, 249, 0.75) !important;
+}
+
+/* Primary & Containers */
+html[data-theme="light"] .bg-primary-container {
+  background-color: #EEF2FF !important;
+}
+
+html[data-theme="light"] .text-on-primary-container {
+  color: #1E3A8A !important;
+}
+
+html[data-theme="light"] .bg-gold-container {
+  background-color: #FEF3C7 !important;
+}
+
+html[data-theme="light"] .text-on-gold-container {
+  color: #92400E !important;
+}
+
+/* Gold Buttons & Accents */
+html[data-theme="light"] .bg-gold {
+  background-color: #F2C14E !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .text-on-gold {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hover\:bg-on-gold-container:hover {
+  background-color: #FDE68A !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .bg-gold\/10 {
+  background-color: rgba(217, 119, 6, 0.10) !important;
+}
+
+html[data-theme="light"] .bg-gold\/15 {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+}
+
+html[data-theme="light"] .bg-gold\/20 {
+  background-color: rgba(217, 119, 6, 0.18) !important;
+}
+
+/* Text Colors (Accessible on Light) */
+html[data-theme="light"] .text-on-background,
+html[data-theme="light"] .text-on-surface,
+html[data-theme="light"] .text-on-surface-elevated {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .text-on-surface\/80 {
+  color: rgba(15, 23, 42, 0.80) !important;
+}
+
+html[data-theme="light"] .text-text-secondary,
+html[data-theme="light"] .text-on-surface-muted {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-text-secondary\/80 {
+  color: rgba(71, 85, 105, 0.85) !important;
+}
+
+html[data-theme="light"] .text-gold {
+  color: #B45309 !important;
+}
+
+html[data-theme="light"] .placeholder\:text-text-secondary\/60::placeholder {
+  color: #64748B !important;
+  opacity: 0.75;
+}
+
+/* Borders */
+html[data-theme="light"] .border-border {
+  border-color: #CBD5E1 !important;
+}
+
+html[data-theme="light"] .border-border-subtle {
+  border-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .border-gold {
+  border-color: #D97706 !important;
+}
+
+html[data-theme="light"] .border-gold\/60 {
+  border-color: rgba(217, 119, 6, 0.55) !important;
+}
+
+html[data-theme="light"] .border-gold\/40 {
+  border-color: rgba(217, 119, 6, 0.40) !important;
+}
+
+html[data-theme="light"] .border-gold\/30 {
+  border-color: rgba(217, 119, 6, 0.30) !important;
+}
+
+/* Interactive Hover & Focus States */
+html[data-theme="light"] .hover\:bg-surface:hover {
+  background-color: #F1F5F9 !important;
+}
+
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .hover\:text-on-background:hover,
+html[data-theme="light"] .hover\:text-on-surface:hover {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hover\:text-gold:hover {
+  color: #B45309 !important;
+}
+
+html[data-theme="light"] .hover\:border-gold:hover,
+html[data-theme="light"] .focus\:border-gold:focus {
+  border-color: #D97706 !important;
+}
+
+/* Subtle Card Elevation in Light Mode */
+html[data-theme="light"] .bg-surface.border.border-border {
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+}
+
+/* Form Inputs & Selects in Light Mode */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: #0F172A;
+}
+
+/* Toggle Switch Track in Light Mode */
+html[data-theme="light"] .bg-surface-elevated.border-border {
+  background-color: #E2E8F0 !important;
+}
+</style>
+  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get("theme")||localStorage.getItem("msr_theme")||"dark";document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-background/95 border-b border-border-subtle">
+      <div class="max-w-[1240px] mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-DEFAULT p-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCijk6bPxPHz95geon5S-sl51_y-Hph8kz_449_YeaDgUYN5-8Bmto07pC8ifWVrVftXI0c_T4WQkGGmHtz9gIZq9ohezqe0sO7tsx-YDcMh03WmDw4GuPUgWVe8wLAZIjVkQPd1gUyafA0J4BU-eNLLUj9BvKS5k8mUAHHFW2TzIzxaDqFkCbX1TYyK9lAiyXB0JRBXlt5IiVeHHXTG2f169yLigVZAd6fMJ_bhMc5y78JETGBfsvStIMr" alt="Logo MSR – Mandiri Sukses Reputasi Indonesia" class="w-11 h-11 rounded-full object-cover border border-gold/60 shadow-md shrink-0" data-stitch-original-src="b86175160bb95df5===../../uploads/file_00000000fb808207990900ebc9aaa01f-7f72b3.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-background leading-tight" data-design-text-token="title-md">MSR Kang Uchie</span>
+            <span class="font-label text-label-sm text-text-secondary leading-tight" data-design-text-token="label-sm">Mandiri Sukses Reputasi</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-6">
+          <a href="#beranda" class="font-label text-label-lg text-gold transition-colors" data-design-text-token="label-lg">Beranda</a>
+          <a href="#tentang" class="font-label text-label-lg text-text-secondary hover:text-on-background transition-colors" data-design-text-token="label-lg">Tentang</a>
+          <a href="#kompetensi" class="font-label text-label-lg text-text-secondary hover:text-on-background transition-colors" data-design-text-token="label-lg">Kompetensi</a>
+          <a href="#portofolio" class="font-label text-label-lg text-text-secondary hover:text-on-background transition-colors" data-design-text-token="label-lg">Portofolio</a>
+          <a href="#publikasi" class="font-label text-label-lg text-text-secondary hover:text-on-background transition-colors" data-design-text-token="label-lg">Publikasi</a>
+          <a href="#galeri" class="font-label text-label-lg text-text-secondary hover:text-on-background transition-colors" data-design-text-token="label-lg">Galeri</a>
+          <a href="#kontak" class="font-label text-label-lg text-text-secondary hover:text-on-background transition-colors" data-design-text-token="label-lg">Kontak</a>
+        </nav>
+
+        <!-- Admin & Primary CTA -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="admin.html" aria-label="Buka Panel Admin"
+             class="inline-flex items-center justify-center gap-2 rounded-full border border-gold/60 bg-surface px-3 sm:px-4 py-2 font-label text-label-sm sm:text-label-lg text-gold hover:bg-gold hover:text-on-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Admin</span>
+          </a>
+
+          <div class="flex items-center gap-1.5" data-msr-controls="true">
+            <button type="button" onclick="msrToggleTheme()" data-msr-theme-btn="true" aria-label="Ganti tema Siang atau Malam" class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-label text-label-sm text-on-surface hover:border-gold transition-colors">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-gold" aria-hidden="true"></i>
+              <span data-msr-theme-label="true">Siang</span>
+            </button>
+            <div class="inline-flex items-center rounded-full border border-border bg-surface p-0.5" role="group" aria-label="Pilih Bahasa">
+              <button type="button" onclick="msrSetLang(&#39;id&#39;)" data-msr-lang-btn="id" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold">ID</button>
+              <button type="button" onclick="msrSetLang(&#39;en&#39;)" data-msr-lang-btn="en" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface">EN</button>
+            </div>
+          </div>
+          <a href="#kontak" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-gold-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+            <span data-design-text-token="label-lg">Hubungi Saya</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section (2 Columns matching Reference) -->
+      <section id="beranda" class="relative overflow-hidden border-b border-border-subtle">
+        <!-- Subtle atmospheric radial glow in Navy/Blue -->
+        <div class="max-w-[1240px] mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Name, Roles, Tagline, CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-surface border border-border px-4 py-2">
+              <i data-lucide="award" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Auditor • Praktisi Manajemen Risiko • Widyaiswara &amp; Fasilitator</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <h1 class="font-display text-display-lg text-on-background text-balance" data-design-text-token="display-lg">
+                M. Sanusi Rohendi
+                <span class="block text-gold mt-1">MSR Kang Uchie</span>
+              </h1>
+              <p class="font-body text-body-lg text-text-secondary max-w-prose text-pretty" data-design-text-token="body-lg">
+                Membangun tata kelola yang akuntabel, pengawasan intern yang bernilai tambah, serta kapasitas aparatur dan organisasi melalui audit, manajemen risiko, pelatihan, dan fasilitasi kolaboratif.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#kontak" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-gold-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                <span data-design-text-token="label-lg">Hubungi Saya</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#portofolio" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface text-on-surface px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-elevated hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                <i data-lucide="briefcase" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Lihat Karya</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Formal Portrait -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="w-full max-w-md rounded-lg bg-surface border border-border p-6 shadow-2xl flex flex-col gap-4">
+              <div class="aspect-[4/5] rounded-md bg-surface-muted border border-border-subtle overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9kl5fsVqkPpDuhfxFY92wASuiheq0wnfcITo1FjcaTOqxmWj1Td9f35RFHNNJnvNEyqQQtmTy8sPRhGg-uRThE9B8UMAf49epPfh7GGiY6TqA59zt-3YZr2spheCSxyREsrWkigpnTxN4jd5T2_Qg4OOIgnyPCKucUHZ-6hjkkAkZMHXDPzY7jAUf6NuxBnwJOQ-YZw19xNO5FhAe-f7asxVWBcLMkAN973Y8bc-Al0yM3W5NvbRecZ6a" alt="Potret Resmi M. Sanusi Rohendi (MSR Kang Uchie)" class="w-full h-full object-cover object-top" data-stitch-original-src="7c0b10925285fa64===../../uploads/file_00000000da9082118823c7a73233a92a-b44d85.webp">
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Mandiri Sukses Reputasi Indonesia</span>
+                <span class="font-label text-label-sm text-gold" data-design-text-token="label-sm">Profil Resmi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Work Highlights Strip (mirroring reference's horizontal card strip) -->
+        <div class="bg-surface-muted border-t border-border-subtle py-8">
+          <div class="max-w-[1240px] mx-auto px-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Sorotan Karya &amp; Kontribusi</span>
+              <a href="#portofolio" class="inline-flex items-center gap-1 font-label text-label-sm text-gold hover:underline">
+                <span data-design-text-token="label-sm">Jelajahi Semua</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+              <article class="rounded-lg bg-surface border border-border p-4 flex flex-col justify-between gap-3 hover:-translate-y-1 hover:border-gold transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Inovasi Digital</span>
+                  <i data-lucide="layout-dashboard" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Instrumen Pemantauan Tindak Lanjut Audit</h3>
+              </article>
+
+              <article class="rounded-lg bg-surface border border-border p-4 flex flex-col justify-between gap-3 hover:-translate-y-1 hover:border-gold transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Manajemen Risiko</span>
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Panduan Penyusunan Register Risiko Unit Kerja</h3>
+              </article>
+
+              <article class="rounded-lg bg-surface border border-border p-4 flex flex-col justify-between gap-3 hover:-translate-y-1 hover:border-gold transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Widyaiswara</span>
+                  <i data-lucide="book-open" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Modul Pelatihan Audit Intern Berbasis Risiko</h3>
+              </article>
+
+              <article class="rounded-lg bg-surface border border-border p-4 flex flex-col justify-between gap-3 hover:-translate-y-1 hover:border-gold transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Fasilitasi</span>
+                  <i data-lucide="users" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lokakarya Penguatan Tata Kelola Instansi</h3>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kompetensi & Layanan (Split layout matching Reference "WHAT I DO") -->
+      <section id="kompetensi" class="py-16 lg:py-24 border-b border-border-subtle">
+        <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Sticky Intro -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <span class="inline-flex items-center w-fit rounded-full bg-surface border border-border px-3.5 py-1 font-label text-label-sm text-gold" data-design-text-token="label-sm">Kompetensi &amp; Layanan</span>
+            <h2 class="font-headline text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+              Pendampingan Profesional untuk Tata Kelola yang Kuat
+            </h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">
+              Menggabungkan pengalaman praktik pengawasan, kerangka manajemen risiko, dan metode pembelajaran orang dewasa untuk membantu instansi dan tim kerja mencapai kinerja terbaik.
+            </p>
+
+            <!-- Profile Summary & Unduh CV Card -->
+            <div id="tentang" class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-4 shadow-lg">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Profil Ringkas &amp; Rekam Jejak</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Biografi lengkap &amp; linimasa karier resmi.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" onclick="showToast(&#39;Mengunduh berkas CV resmi (PDF)...&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-gold-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                  <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg">Unduh CV</span>
+                </button>
+                <a href="#rekam-jejak" class="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-muted text-on-surface px-5 py-2.5 font-label text-label-lg hover:border-gold transition-colors">
+                  <span data-design-text-token="label-lg">Lihat Linimasa</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Stacked Service Cards -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <article class="group rounded-lg bg-surface border border-border p-6 flex items-center justify-between gap-4 transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-on-surface group-hover:text-gold transition-colors" data-design-text-token="title-lg">Audit &amp; Pengawasan Intern</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Perencanaan audit berbasis risiko, reviu laporan, evaluasi akuntabilitas, dan pendampingan tindak lanjut.</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-text-secondary group-hover:text-gold shrink-0" aria-hidden="true"></i>
+            </article>
+
+            <article class="group rounded-lg bg-surface border border-border p-6 flex items-center justify-between gap-4 transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="activity" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-on-surface group-hover:text-gold transition-colors" data-design-text-token="title-lg">Manajemen Risiko</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Identifikasi konteks, penilaian risiko strategis dan operasional, serta penyusunan rencana mitigasi terukur.</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-text-secondary group-hover:text-gold shrink-0" aria-hidden="true"></i>
+            </article>
+
+            <article class="group rounded-lg bg-surface border border-border p-6 flex items-center justify-between gap-4 transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="graduation-cap" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-on-surface group-hover:text-gold transition-colors" data-design-text-token="title-lg">Pelatihan &amp; Widyaiswara</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Pengembangan modul, pengajaran diklat aparatur, simulasi studi kasus, dan evaluasi kompetensi peserta.</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-text-secondary group-hover:text-gold shrink-0" aria-hidden="true"></i>
+            </article>
+
+            <article class="group rounded-lg bg-surface border border-border p-6 flex items-center justify-between gap-4 transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-on-surface group-hover:text-gold transition-colors" data-design-text-token="title-lg">Fasilitasi Lokakarya</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Memandu forum lintas unit, penyelarasan program kerja, dan perumusan solusi kolaboratif.</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-text-secondary group-hover:text-gold shrink-0" aria-hidden="true"></i>
+            </article>
+
+            <article class="group rounded-lg bg-surface border border-border p-6 flex items-center justify-between gap-4 transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <i data-lucide="compass" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-title text-title-lg text-on-surface group-hover:text-gold transition-colors" data-design-text-token="title-lg">Konsultasi Tata Kelola &amp; Inovasi</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Pendampingan perbaikan proses bisnis dan perancangan instrumen digital pengawasan.</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-text-secondary group-hover:text-gold shrink-0" aria-hidden="true"></i>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portofolio & Inovasi (2x2 Grid with Filter Chips matching Reference) -->
+      <section id="portofolio" class="py-16 lg:py-24 bg-surface-muted border-b border-border-subtle">
+        <div class="max-w-[1240px] mx-auto px-6 flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-gold uppercase tracking-wider" data-design-text-token="label-sm">Portofolio &amp; Inovasi</span>
+              <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Karya Terpilih</h2>
+            </div>
+
+            <!-- Interactive Filter Chips -->
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori portofolio">
+              <button type="button" onclick="filterPortfolio(&#39;semua&#39;, this)" class="portfolio-filter rounded-full bg-gold text-on-gold px-4 py-2 font-label text-label-sm transition-colors">Semua</button>
+              <button type="button" onclick="filterPortfolio(&#39;audit&#39;, this)" class="portfolio-filter rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm transition-colors">Audit</button>
+              <button type="button" onclick="filterPortfolio(&#39;risiko&#39;, this)" class="portfolio-filter rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm transition-colors">Manajemen Risiko</button>
+              <button type="button" onclick="filterPortfolio(&#39;inovasi&#39;, this)" class="portfolio-filter rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm transition-colors">Inovasi Digital</button>
+            </div>
+          </div>
+
+          <!-- 2x2 Portfolio Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <article data-category="inovasi" class="portfolio-card rounded-lg bg-surface border border-border p-6 flex flex-col justify-between gap-5 shadow-lg transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex flex-col gap-4">
+                <div class="h-44 rounded-md bg-surface-muted border border-border-subtle p-5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Inovasi Digital</span>
+                    <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">2025</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-text-secondary">
+                    <i data-lucide="folder-kanban" class="w-8 h-8 text-gold" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Pratinjau Modul Sistem</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dashboard Pemantauan Tindak Lanjut Pengawasan</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Rancangan sistem pelacakan rekomendasi audit agar status penyelesaian dapat dipantau lintas unit secara transparan.</p>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Pelajari selengkapnya</span>
+                <button type="button" onclick="showToast(&#39;Membuka ringkasan detail karya...&#39;)" class="inline-flex items-center gap-1.5 font-label text-label-lg text-gold hover:underline">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+
+            <article data-category="risiko" class="portfolio-card rounded-lg bg-surface border border-border p-6 flex flex-col justify-between gap-5 shadow-lg transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex flex-col gap-4">
+                <div class="h-44 rounded-md bg-surface-muted border border-border-subtle p-5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Manajemen Risiko</span>
+                    <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">2024</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-text-secondary">
+                    <i data-lucide="shield-alert" class="w-8 h-8 text-gold" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Kerangka Kerja &amp; Matriks</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Template Register Risiko &amp; Peta Kendali Unit</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Perangkat kerja terstruktur untuk memudahkan pemilik risiko memetakan dampak, probabilitas, dan rencana aksi.</p>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Pelajari selengkapnya</span>
+                <button type="button" onclick="showToast(&#39;Membuka ringkasan detail karya...&#39;)" class="inline-flex items-center gap-1.5 font-label text-label-lg text-gold hover:underline">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+
+            <article data-category="audit" class="portfolio-card rounded-lg bg-surface border border-border p-6 flex flex-col justify-between gap-5 shadow-lg transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex flex-col gap-4">
+                <div class="h-44 rounded-md bg-surface-muted border border-border-subtle p-5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Audit Intern</span>
+                    <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">2024</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-text-secondary">
+                    <i data-lucide="clipboard-check" class="w-8 h-8 text-gold" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Pedoman Kertas Kerja</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Panduan Audit Kinerja Berbasis Risiko</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Standarisasi langkah pengujian dan pelaporan hasil pengawasan agar lebih ringkas, objektif, dan solutif.</p>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Pelajari selengkapnya</span>
+                <button type="button" onclick="showToast(&#39;Membuka ringkasan detail karya...&#39;)" class="inline-flex items-center gap-1.5 font-label text-label-lg text-gold hover:underline">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+
+            <article data-category="inovasi" class="portfolio-card rounded-lg bg-surface border border-border p-6 flex flex-col justify-between gap-5 shadow-lg transition-all duration-state-change hover:-translate-y-1 hover:bg-surface-elevated hover:border-gold">
+              <div class="flex flex-col gap-4">
+                <div class="h-44 rounded-md bg-surface-muted border border-border-subtle p-5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Pelatihan</span>
+                    <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">2023</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-text-secondary">
+                    <i data-lucide="presentation" class="w-8 h-8 text-gold" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Kurikulum &amp; Simulasi</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Kit Fasilitasi Pengambilan Keputusan Berbasis Risiko</h3>
+                  <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Perangkat simulasi interaktif bagi peserta pelatihan aparatur dalam merumuskan mitigasi risiko kebijakan.</p>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Pelajari selengkapnya</span>
+                <button type="button" onclick="showToast(&#39;Membuka ringkasan detail karya...&#39;)" class="inline-flex items-center gap-1.5 font-label text-label-lg text-gold hover:underline">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rekam Jejak & Pendekatan Kerja (3x2 Grid matching Reference) -->
+      <section id="rekam-jejak" class="py-16 lg:py-24 border-b border-border-subtle">
+        <div class="max-w-[1240px] mx-auto px-6 flex flex-col gap-10">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+            <span class="font-label text-label-sm text-gold uppercase tracking-wider" data-design-text-token="label-sm">Metodologi &amp; Rekam Jejak</span>
+            <h2 class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Dari Pemetaan Risiko hingga Dampak Nyata</h2>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Alur kerja terstruktur yang diterapkan dalam penugasan audit, pelatihan, maupun fasilitasi organisasi.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <article class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <i data-lucide="search-check" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <span class="font-mono text-mono-md text-text-secondary tabular-nums">01</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Pemahaman Konteks</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Mendengar kebutuhan pimpinan, regulasi terkait, serta tantangan nyata di unit kerja.</p>
+            </article>
+
+            <article class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <i data-lucide="radar" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <span class="font-mono text-mono-md text-text-secondary tabular-nums">02</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Identifikasi Risiko</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Memetakan titik rawan pengendalian dan area prioritas yang berdampak pada tujuan organisasi.</p>
+            </article>
+
+            <article class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <span class="font-mono text-mono-md text-text-secondary tabular-nums">03</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Perancangan Solusi</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Menyusun program audit, kurikulum pelatihan, atau skema fasilitasi yang relevan dan aplikatif.</p>
+            </article>
+
+            <article class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <i data-lucide="message-square-heart" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <span class="font-mono text-mono-md text-text-secondary tabular-nums">04</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Pelaksanaan Kolaboratif</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Menghadirkan suasana dialogis yang hangat namun tetap menjaga ketegasan prinsip tata kelola.</p>
+            </article>
+
+            <article class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <i data-lucide="cpu" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <span class="font-mono text-mono-md text-text-secondary tabular-nums">05</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Pemanfaatan Instrumen Digital</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Mendorong efisiensi dokumentasi dan pemantauan melalui perangkat digital sederhana.</p>
+            </article>
+
+            <article class="rounded-lg bg-surface border border-border p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <span class="font-mono text-mono-md text-text-secondary tabular-nums">06</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Evaluasi &amp; Tindak Lanjut</h3>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Memastikan rekomendasi dan hasil pelatihan benar-benar diterapkan secara berkelanjutan.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publikasi & Galeri Ringkas -->
+      <section id="publikasi" class="py-16 lg:py-24 bg-surface-muted border-b border-border-subtle">
+        <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Tulisan & Publikasi -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Tulisan &amp; Publikasi Terbaru</h2>
+              <span class="font-label text-label-sm text-gold" data-design-text-token="label-sm">Arsip Artikel</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <article class="rounded-lg bg-surface border border-border p-5 flex flex-col gap-2 hover:border-gold transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm">Manajemen Risiko</span>
+                  <span class="font-label text-label-sm text-text-secondary">Desember 2026</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Membangun Budaya Sadar Risiko di Lingkungan Pemerintah Daerah</h3>
+                <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Catatan praktis tentang peran pimpinan unit dalam mengintegrasikan penilaian risiko ke perencanaan tahunan.</p>
+              </article>
+
+              <article class="rounded-lg bg-surface border border-border p-5 flex flex-col gap-2 hover:border-gold transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm">Widyaiswara</span>
+                  <span class="font-label text-label-sm text-text-secondary">Desember 2026</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Strategi Fasilitasi Kelas Pelatihan Aparatur yang Partisipatif</h3>
+                <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Pendekatan studi kasus nyata untuk menjembatani teori regulasi dengan praktik kerja harian.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Galeri & Sertifikat -->
+          <div id="galeri" class="lg:col-span-5 flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Galeri &amp; Sertifikat</h2>
+              <span class="font-label text-label-sm text-gold" data-design-text-token="label-sm">Dokumentasi</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <article class="rounded-lg bg-surface border border-border overflow-hidden flex flex-col hover:border-gold transition-colors">
+                <div class="aspect-[4/3] bg-surface-muted overflow-hidden border-b border-border-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXJAbxwkXohNiCWuZIsyYe5D4HFkY7pgIz42gwaydMPU3gpmb7NheCbVKaHBI_GX_mFbv6bZB1NaQRti5c8qYwBXIQ9bl5-N5HlvVd1mXyTa-JToOEDZjvnJX1LWc3sNNQ03vh-EDtK7IQdThN-jbykqpGfe27kshJuXygPFBvz8cmXyaa6OqwRD02Dv9WaPH6xF7OKWc5gyj4PBbLei63i7mqD6B7l905yMONtWRjn3H8JprgOQcYi_g" alt="Evaluasi Manajemen Risiko — Kabupaten Sumedang" class="w-full h-full object-cover" data-stitch-original-src="5c2042e0909aa9c4===../../uploads/img-20261208-wa0015-86908f.jpg">
+                </div>
+                <div class="p-3 flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-gold" data-design-text-token="label-sm">Kegiatan</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Evaluasi Manajemen Risiko</span>
+                </div>
+              </article>
+              <article class="rounded-lg bg-surface border border-border overflow-hidden flex flex-col hover:border-gold transition-colors">
+                <div class="aspect-[4/3] bg-surface-muted overflow-hidden border-b border-border-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm--s9b_9Y1DoGcC0hZHgNyR6Qe5mAs7PNRPNXHscpgiO5RlmNSKgDkHupeiIXkXHSxJYvvs1BgSLszM8NVhdnmPrfH8liwenNhXmPblk1kHgVvxGbH8aCiO5svQUZOVbtt_KdOCekG8bHQ3AqR5HY1NA6l1rlpiHF9NsmQ9bY9eh_Zr_XnUgIHBNe5exa0Dt9ze0Q70hQNUXhOGUSiY8gtMv1DpUxhAQ9HvCNXDSAnHW_y5gsrE0Oh6s" alt="Daftar Sertifikasi Profesi Muhamad Sanusi Rohendi" class="w-full h-full object-cover object-top" data-stitch-original-src="30aac3a1e8efabce===../../uploads/cv-msr-no-rek-70a52f.png">
+                </div>
+                <div class="p-3 flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-gold" data-design-text-token="label-sm">Sertifikat</span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sertifikasi Profesi</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel Rujukan Bisnis Saya -->
+      <section id="bisnis" class="py-12 border-t border-b border-border-subtle bg-surface-muted/60">
+        <div class="max-w-[1240px] mx-auto px-6">
+          <div class="rounded-lg bg-surface-elevated border border-gold/50 p-8 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCijk6bPxPHz95geon5S-sl51_y-Hph8kz_449_YeaDgUYN5-8Bmto07pC8ifWVrVftXI0c_T4WQkGGmHtz9gIZq9ohezqe0sO7tsx-YDcMh03WmDw4GuPUgWVe8wLAZIjVkQPd1gUyafA0J4BU-eNLLUj9BvKS5k8mUAHHFW2TzIzxaDqFkCbX1TYyK9lAiyXB0JRBXlt5IiVeHHXTG2f169yLigVZAd6fMJ_bhMc5y78JETGBfsvStIMr" alt="Logo MSR – Mandiri Sukses Reputasi Indonesia" class="w-16 h-16 rounded-full object-cover border-2 border-gold shadow-md shrink-0" data-stitch-original-src="b86175160bb95df5===../../uploads/file_00000000fb808207990900ebc9aaa01f-7f72b3.png">
+              <div class="flex flex-col gap-1.5">
+                <div class="inline-flex items-center gap-2 w-fit rounded-full bg-gold-container text-on-gold-container px-3 py-0.5">
+                  <i data-lucide="building-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Rujukan Bisnis Saya</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">MSR – Mandiri Sukses Reputasi Indonesia</h2>
+                <p class="font-body text-body-md text-text-secondary max-w-2xl" data-design-text-token="body-md">
+                  Layanan konsultansi manajemen risiko, pelatihan kepemimpinan, pengembangan kapasitas SDM, dan pendampingan tata kelola profesional.
+                </p>
+                <span class="font-mono text-mono-md text-text-secondary/80">bisnis.msrkanguchie.id</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button type="button" onclick="showToast(&#39;Membuka situs bisnis MSR – Mandiri Sukses Reputasi Indonesia...&#39;)" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-6 py-3 font-label text-label-lg hover:bg-on-gold-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <span data-design-text-token="label-lg">Kunjungi Bisnis Saya</span>
+                <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <a href="#kontak" class="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface text-on-surface px-5 py-3 font-label text-label-lg hover:border-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <span data-design-text-token="label-lg">Kerja Sama Bisnis</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontak & Kolaborasi (2 Columns matching Reference bottom) -->
+      <section id="kontak" class="py-16 lg:py-24">
+        <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Invitation Card -->
+          <div class="lg:col-span-5 rounded-lg bg-surface border border-border p-8 flex flex-col gap-6 shadow-xl">
+            <div class="inline-flex items-center gap-2 w-fit rounded-full bg-primary-container text-on-primary-container px-3.5 py-1.5">
+              <span class="w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Terbuka untuk Undangan &amp; Kolaborasi</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Mari Berdiskusi</h2>
+              <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+                Untuk permohonan narasumber, pelatihan, fasilitasi lokakarya, atau konsultasi manajemen risiko dan audit, silakan kirim pesan melalui formulir atau WhatsApp resmi.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-2 border-t border-border-subtle">
+              <button type="button" onclick="showToast(&#39;Membuka tautan WhatsApp resmi...&#39;)" class="inline-flex items-center justify-center gap-2 rounded-full bg-success text-on-success px-6 py-3 font-label text-label-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Hubungi via WhatsApp</span>
+              </button>
+              <div class="flex items-center gap-2 text-text-secondary justify-center pt-1">
+                <i data-lucide="mail" class="w-4 h-4 text-gold" aria-hidden="true"></i>
+                <span class="font-body text-body-md" data-design-text-token="body-md">kontak@msrkanguchie.id</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Collaboration Form -->
+          <div class="lg:col-span-7 rounded-lg bg-surface border border-border p-8 shadow-xl">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="flex flex-col gap-5" novalidate>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nama Lengkap *</span>
+                  <input id="namaInput" type="text" required placeholder="Contoh: Drs. Ahmad Fauzi" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Instansi / Organisasi</span>
+                  <input id="instansiInput" type="text" placeholder="Contoh: Inspektorat Daerah" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email *</span>
+                  <input id="emailInput" type="email" required placeholder="nama@instansi.go.id" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nomor WhatsApp</span>
+                  <input id="waInput" type="tel" inputmode="numeric" placeholder="0812xxxxxxxx" class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Jenis Kebutuhan *</span>
+                <select id="kebutuhanSelect" required class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                  <option value>Pilih jenis kebutuhan...</option>
+                  <option value="audit">Pendampingan Audit</option>
+                  <option value="risiko">Manajemen Risiko</option>
+                  <option value="pelatihan">Pelatihan / Widyaiswara</option>
+                  <option value="fasilitasi">Fasilitasi Lokakarya</option>
+                  <option value="konsultasi">Konsultasi Tata Kelola</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Pesan / Uraian Kebutuhan *</span>
+                <textarea id="pesanInput" rows="4" required placeholder="Tuliskan jadwal, topik, atau konteks kegiatan yang direncanakan..." class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none"></textarea>
+              </label>
+
+              <div id="formError" hidden role="alert" class="rounded-DEFAULT bg-danger text-on-danger px-4 py-3 font-label text-label-sm flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>Mohon lengkapi kolom wajib (Nama, Email valid, Jenis Kebutuhan, dan Pesan).</span>
+              </div>
+
+              <div class="flex items-center justify-end pt-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-8 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-gold-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                  <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label-lg">Kirim Pesan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-muted border-t border-border-subtle py-8">
+      <div class="max-w-[1240px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+          © 2026 MSR – MSR Kang Uchie (M. Sanusi Rohendi). Seluruh hak cipta dilindungi.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#beranda" class="font-label text-label-sm text-text-secondary hover:text-gold">Kembali ke Atas</a>
+          <span class="font-label text-label-sm text-text-secondary">Panel Admin (Privat)</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 rounded-lg bg-surface-elevated border border-gold px-5 py-3.5 shadow-2xl flex items-center gap-3">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-gold" aria-hidden="true"></i>
+    <span id="toastMessage" class="font-label text-label-lg text-on-surface">Pesan berhasil diproses.</span>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+
+    function filterPortfolio(cat, btn) {
+      document.querySelectorAll('.portfolio-filter').forEach(el => {
+        el.classList.remove('bg-gold', 'text-on-gold');
+        el.classList.add('bg-surface', 'border', 'border-border', 'text-text-secondary');
+      });
+      btn.classList.remove('bg-surface', 'border', 'border-border', 'text-text-secondary');
+      btn.classList.add('bg-gold', 'text-on-gold');
+
+      document.querySelectorAll('.portfolio-card').forEach(card => {
+        if (cat === 'semua' || card.dataset.category === cat) {
+          card.hidden = false;
+        } else {
+          card.hidden = true;
+        }
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const nama = document.getElementById('namaInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const kebutuhan = document.getElementById('kebutuhanSelect').value;
+      const pesan = document.getElementById('pesanInput').value.trim();
+      const err = document.getElementById('formError');
+
+      if (!nama || !email.includes('@') || !kebutuhan || !pesan) {
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+      showToast('Terima kasih! Pesan kolaborasi Anda telah tercatat.');
+      e.target.reset();
+    }
+  </script>
+
+  <script>
+    (function() {
+      const MSR_DICT = {"Beranda — MSR Kang Uchie | M. Sanusi Rohendi":"Home — MSR Kang Uchie | M. Sanusi Rohendi","Beranda":"Home","Tentang":"About","Kompetensi":"Competencies","Portofolio":"Portfolio","Publikasi":"Publication","Galeri":"Gallery","Kontak":"Contact","Hubungi Saya":"Contact Me","Kompetensi & Layanan":"Competencies & Services","Portofolio & Inovasi":"Portfolio & Innovation","Tulisan & Publikasi":"Writings & Publications","Galeri & Sertifikat":"Gallery & Certificates","Kembali ke Atas":"Back to Top","Panel Admin (Privat)":"Admin Panel (Private)","Panel Admin":"Admin Panel","Semua":"All","Auditor • Praktisi Manajemen Risiko • Widyaiswara & Fasilitator":"Auditor • Risk Management Practitioner • Widyaiswara & Facilitator","Membangun tata kelola yang akuntabel, pengawasan intern yang bernilai tambah, serta kapasitas aparatur dan organisasi melalui audit, manajemen risiko, pelatihan, dan fasilitasi kolaboratif.":"Building accountable governance, value-adding internal oversight, and institutional capacity through audit, risk management, training, and collaborative facilitation.","Lihat Karya":"View Works","Profil Resmi":"Official Profile","Sorotan Karya & Kontribusi (Contoh Struktur)":"Featured Works & Contributions (Structure Sample)","Jelajahi Semua":"Explore All","Instrumen Pemantauan Tindak Lanjut Audit":"Audit Follow-Up Monitoring Instrument","Manajemen Risiko":"Risk Management","Panduan Penyusunan Register Risiko Unit Kerja":"Work Unit Risk Register Preparation Guide","Fasilitasi":"Facilitation","Lokakarya Penguatan Tata Kelola Instansi":"Institutional Governance Strengthening Workshop","Pendampingan Profesional untuk Tata Kelola yang Kuat":"Professional Advisory for Strong Governance","Menggabungkan pengalaman praktik pengawasan, kerangka manajemen risiko, dan metode pembelajaran orang dewasa untuk membantu instansi dan tim kerja mencapai kinerja terbaik.":"Combining oversight practice, risk management frameworks, and adult learning methods to help institutions and teams achieve their best performance.","Profil Ringkas & Rekam Jejak":"Brief Profile & Track Record","Biografi lengkap & linimasa karier resmi.":"Full biography & official career timeline.","Unduh CV":"Download CV","Lihat Linimasa":"View Timeline","Audit & Pengawasan Intern":"Audit & Internal Oversight","Perencanaan audit berbasis risiko, reviu laporan, evaluasi akuntabilitas, dan pendampingan tindak lanjut.":"Risk-based audit planning, report reviews, accountability evaluation, and follow-up advisory.","Identifikasi konteks, penilaian risiko strategis dan operasional, serta penyusunan rencana mitigasi terukur.":"Context identification, strategic and operational risk assessment, and measurable mitigation planning.","Pelatihan & Widyaiswara":"Training & Widyaiswara","Pengembangan modul, pengajaran diklat aparatur, simulasi studi kasus, dan evaluasi kompetensi peserta.":"Module development, civil service training instruction, case study simulations, and participant competency evaluation.","Memandu forum lintas unit, penyelarasan program kerja, dan perumusan solusi kolaboratif.":"Facilitating cross-unit forums, work program alignment, and collaborative solution design.","Konsultasi Tata Kelola & Inovasi":"Governance & Innovation Consulting","Pendampingan perbaikan proses bisnis dan perancangan instrumen digital pengawasan.":"Business process improvement advisory and digital oversight instrument design.","Karya Terpilih":"Selected Works","Pratinjau Modul Sistem":"System Module Preview","Rancangan sistem pelacakan rekomendasi audit agar status penyelesaian dapat dipantau lintas unit secara transparan.":"An audit recommendation tracking system design so completion status can be monitored transparently across units.","Pelajari selengkapnya":"Work Detail Placeholder","Lihat Detail":"View Detail","Kerangka Kerja & Matriks":"Framework & Matrix","Template Register Risiko & Peta Kendali Unit":"Work Unit Risk Register & Control Map Template","Perangkat kerja terstruktur untuk memudahkan pemilik risiko memetakan dampak, probabilitas, dan rencana aksi.":"Structured working tools to help risk owners map impact, likelihood, and action plans.","Audit Intern":"Internal Audit","Pedoman Kertas Kerja":"Working Paper Guidelines","Panduan Audit Kinerja Berbasis Risiko":"Risk-Based Performance Audit Guide","Standarisasi langkah pengujian dan pelaporan hasil pengawasan agar lebih ringkas, objektif, dan solutif.":"Standardizing testing steps and oversight reporting to be more concise, objective, and solution-oriented.","Pelatihan":"Training","Kurikulum & Simulasi":"Curriculum & Simulation","Kit Fasilitasi Pengambilan Keputusan Berbasis Risiko":"Risk-Based Decision-Making Facilitation Kit","Perangkat simulasi interaktif bagi peserta pelatihan aparatur dalam merumuskan mitigasi risiko kebijakan.":"Interactive simulation toolkit for civil service trainees in formulating policy risk mitigation.","Metodologi & Rekam Jejak":"Methodology & Track Record","Dari Pemetaan Risiko hingga Dampak Nyata":"From Risk Mapping to Real Impact","Alur kerja terstruktur yang diterapkan dalam penugasan audit, pelatihan, maupun fasilitasi organisasi.":"A structured workflow applied across audit assignments, training, and organizational facilitation.","Pemahaman Konteks":"Context Understanding","Mendengar kebutuhan pimpinan, regulasi terkait, serta tantangan nyata di unit kerja.":"Listening to leadership needs, relevant regulations, and real challenges in the work unit.","Identifikasi Risiko":"Risk Identification","Memetakan titik rawan pengendalian dan area prioritas yang berdampak pada tujuan organisasi.":"Mapping control vulnerabilities and priority areas that impact organizational objectives.","Perancangan Solusi":"Solution Design","Menyusun program audit, kurikulum pelatihan, atau skema fasilitasi yang relevan dan aplikatif.":"Designing relevant and practical audit programs, training curricula, or facilitation schemes.","Pelaksanaan Kolaboratif":"Collaborative Execution","Menghadirkan suasana dialogis yang hangat namun tetap menjaga ketegasan prinsip tata kelola.":"Creating a warm, dialogic atmosphere while upholding firm governance principles.","Pemanfaatan Instrumen Digital":"Digital Instrument Adoption","Mendorong efisiensi dokumentasi dan pemantauan melalui perangkat digital sederhana.":"Driving documentation and monitoring efficiency through simple digital tools.","Evaluasi & Tindak Lanjut":"Evaluation & Follow-Up","Memastikan rekomendasi dan hasil pelatihan benar-benar diterapkan secara berkelanjutan.":"Ensuring recommendations and training outcomes are sustainably implemented.","Tulisan & Publikasi Terbaru":"Latest Writings & Publications","Arsip Artikel":"Article Archive","Desember 2026":"Date Placeholder","Membangun Budaya Sadar Risiko di Lingkungan Pemerintah Daerah":"Building a Risk-Aware Culture in Local Government","Catatan praktis tentang peran pimpinan unit dalam mengintegrasikan penilaian risiko ke perencanaan tahunan.":"Practical notes on the role of unit leaders in integrating risk assessment into annual planning.","Strategi Fasilitasi Kelas Pelatihan Aparatur yang Partisipatif":"Participatory Civil Service Training Facilitation Strategies","Pendekatan studi kasus nyata untuk menjembatani teori regulasi dengan praktik kerja harian.":"Real case study approaches to bridge regulatory theory with daily work practice.","Dokumentasi":"Documentation","Evaluasi Manajemen Risiko":"Risk Management Evaluation","Sertifikasi Profesi":"Professional Certifications","Rujukan Bisnis Saya":"My Business Referral","Layanan konsultansi manajemen risiko, pelatihan kepemimpinan, pengembangan kapasitas SDM, dan pendampingan tata kelola profesional.":"Risk management consulting, leadership training, HR capacity development, and professional governance advisory services.","bisnis.msrkanguchie.id":"bisnis.msrkanguchie.id (Business Link Placeholder)","Kunjungi Bisnis Saya":"Visit My Business","Kerja Sama Bisnis":"Business Collaboration","Terbuka untuk Undangan & Kolaborasi":"Open for Invitations & Collaboration","Mari Berdiskusi":"Let's Discuss","Untuk permohonan narasumber, pelatihan, fasilitasi lokakarya, atau konsultasi manajemen risiko dan audit, silakan kirim pesan melalui formulir atau WhatsApp resmi.":"For speaker invitations, training, workshop facilitation, or risk management and audit consulting, please send a message via the form or official WhatsApp.","Hubungi via WhatsApp":"Contact via WhatsApp","kontak@msrkanguchie.id":"kontak@msrkanguchie.id","Nama Lengkap *":"Full Name *","Instansi / Organisasi":"Institution / Organization","Email *":"Email *","Nomor WhatsApp":"WhatsApp Number","Jenis Kebutuhan *":"Type of Need *","Pilih jenis kebutuhan...":"Select type of need...","Pendampingan Audit":"Audit Advisory","Pelatihan / Widyaiswara":"Training / Widyaiswara","Konsultasi Tata Kelola":"Governance Consulting","Pesan / Uraian Kebutuhan *":"Message / Requirement Details *","Mohon lengkapi kolom wajib (Nama, Email valid, Jenis Kebutuhan, dan Pesan).":"Please complete all required fields (Name, valid Email, Type of Need, and Message).","Kirim Pesan":"Send Message","Pesan berhasil diproses.":"Message processed successfully.","Dashboard Pemantauan Tindak Lanjut Pengawasan":"Oversight Follow-Up Monitoring Dashboard","Inovasi Digital":"Digital Innovation","Artikel":"Articles","Pelatihan Audit Intern Berbasis Risiko":"Risk-Based Internal Audit Training","Lihat":"View","Pratinjau":"Preview","Detail":"Detail","Des":"Dec","Tanggal":"Date","Sertifikat":"Certificates","Kegiatan":"Activities","Modul":"Module","Inovasi":"Innovation","Kebutuhan":"Need","Fasilitasi Lokakarya":"Workshop Facilitation","Inspektorat Daerah":"Regional Inspectorate","Panel Rujukan Bisnis":"Business Referral Panel","Sorotan Karya & Kontribusi":"Featured Works & Contributions"};
+      const MSR_PLACEHOLDERS = {"Contoh: Drs. Ahmad Fauzi":"Example: Drs. Ahmad Fauzi","Contoh: Inspektorat Daerah":"Example: Regional Inspectorate","nama@instansi.go.id":"name@institution.go.id","Tuliskan jadwal, topik, atau konteks kegiatan yang direncanakan...":"Describe the planned schedule, topic, or activity context..."};
+      const MSR_REV_DICT = {};
+      for (const [k, v] of Object.entries(MSR_DICT)) MSR_REV_DICT[v] = k;
+      const MSR_REV_PH = {};
+      for (const [k, v] of Object.entries(MSR_PLACEHOLDERS)) MSR_REV_PH[v] = k;
+
+      function decodeEntities(str) {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = str;
+        return txt.value;
+      }
+
+      const NORM_DICT = {};
+      for (const [k, v] of Object.entries(MSR_DICT)) {
+        NORM_DICT[decodeEntities(k).replace(/\s+/g, ' ').trim()] = decodeEntities(v);
+      }
+      const NORM_REV_DICT = {};
+      for (const [k, v] of Object.entries(NORM_DICT)) {
+        NORM_REV_DICT[v] = k;
+      }
+
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+        try { localStorage.setItem('msr_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+        document.querySelectorAll('[data-msr-theme-btn]').forEach(btn => {
+          btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+          const icon = btn.querySelector('[data-lucide]');
+          if (icon) icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+          const lbl = btn.querySelector('[data-msr-theme-label]');
+          if (lbl) {
+            lbl.textContent = isLight
+              ? (lang === 'en' ? 'Night' : 'Malam')
+              : (lang === 'en' ? 'Day' : 'Siang');
+          }
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function applyLang(lang) {
+        const isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'id';
+        try { localStorage.setItem('msr_lang', isEn ? 'en' : 'id'); } catch (e) {}
+
+        // Translate title
+        const curTitle = document.title.replace(/\s+/g, ' ').trim();
+        if (isEn && NORM_DICT[curTitle]) document.title = NORM_DICT[curTitle];
+        else if (!isEn && NORM_REV_DICT[curTitle]) document.title = NORM_REV_DICT[curTitle];
+
+        // Walk text nodes (skip script, style, and controls)
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || p.closest('[data-msr-controls]')) return NodeFilter.FILTER_REJECT;
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        for (const node of nodes) {
+          const raw = node.nodeValue;
+          const norm = raw.replace(/\s+/g, ' ').trim();
+          if (isEn && NORM_DICT[norm]) {
+            const lead = raw.match(/^\s*/)[0];
+            const trail = raw.match(/\s*$/)[0];
+            node.nodeValue = lead + NORM_DICT[norm] + trail;
+          } else if (!isEn && NORM_REV_DICT[norm]) {
+            const lead = raw.match(/^\s*/)[0];
+            const trail = raw.match(/\s*$/)[0];
+            node.nodeValue = lead + NORM_REV_DICT[norm] + trail;
+          }
+        }
+
+        // Translate placeholders
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+          const ph = el.getAttribute('placeholder');
+          if (isEn && MSR_PLACEHOLDERS[ph]) el.setAttribute('placeholder', MSR_PLACEHOLDERS[ph]);
+          else if (!isEn && MSR_REV_PH[ph]) el.setAttribute('placeholder', MSR_REV_PH[ph]);
+        });
+
+        // Update ID/EN buttons
+        document.querySelectorAll('[data-msr-lang-btn]').forEach(btn => {
+          const active = btn.getAttribute('data-msr-lang-btn') === (isEn ? 'en' : 'id');
+          btn.className = active
+            ? 'rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold'
+            : 'rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface';
+        });
+        document.querySelectorAll('[data-msr-lang-pill]').forEach(btn => {
+          btn.textContent = isEn ? 'EN' : 'ID';
+        });
+
+        // Refresh theme button label for new language
+        applyTheme(document.documentElement.dataset.theme || 'dark');
+      }
+
+      window.msrToggleTheme = function() {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.msrSetLang = function(lang) {
+        applyLang(lang);
+      };
+      window.msrToggleLang = function() {
+        applyLang(document.documentElement.lang === 'en' ? 'id' : 'en');
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        let initTheme = params.get('theme');
+        if (!initTheme) {
+          try { initTheme = localStorage.getItem('msr_theme') || 'dark'; } catch (e) { initTheme = 'dark'; }
+        }
+        let initLang = params.get('lang');
+        if (!initLang) {
+          try { initLang = localStorage.getItem('msr_lang') || 'id'; } catch (e) { initLang = 'id'; }
+        }
+        applyTheme(initTheme);
+        if (initLang === 'en') applyLang('en');
+      });
+    })();
+  </script>
+
+
+</body></html>
