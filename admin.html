@@ -316,6 +316,20 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
 #legacyView .geser{overflow:auto}
 @media(max-width:800px){#adminDashboard{display:block}#adminDashboard aside{width:100%;min-height:auto;padding:16px}#adminDashboard aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#adminDashboard header{height:auto;padding:18px;flex-wrap:wrap}#adminDashboard main{padding:16px}}
 </style>
+
+<style>
+@media(max-width:1023px){
+ #adminDashboard>aside{width:100%;min-height:auto;padding:1rem}
+ #adminDashboard>aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ #adminDashboard>aside>div:last-child{flex-direction:row;flex-wrap:wrap;padding-top:.75rem}
+ #adminDashboard header{height:auto;min-height:5rem;padding:1rem;flex-wrap:wrap}
+ #adminDashboard main{padding:1rem;gap:1rem}
+}
+@media(max-width:640px){
+ #adminDashboard header>div:last-child{width:100%;flex-wrap:wrap;gap:.75rem}
+ #adminDashboard header>div:last-child>div:last-child{margin-left:auto}
+}
+</style>
 </head><body>
 <div id="authView">
   <section class="login-card">
@@ -474,32 +488,17 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
         </section>
 
         <!-- Charts Grid (Monthly Visits & Popular Pages / Messages by Need) -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Monthly Visits Bar Chart -->
-          <article class="lg:col-span-7 rounded-lg bg-surface border border-border p-6 flex flex-col justify-between gap-6">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Grafik Kunjungan Bulanan</h2>
-                <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Tren kunjungan 6 bulan terakhir</p>
-              </div>
-              <span class="rounded-full bg-surface-muted border border-border px-3 py-1 font-label text-label-sm text-text-secondary">2026</span>
-            </div>
-
-            <div id="visitChart" class="min-h-36 flex items-center justify-center text-center text-text-secondary text-sm">Grafik akan ditampilkan setelah data statistik tersedia.</div>
-            </div>
-          </article>
-
-          <!-- Messages by Need & Popular Pages -->
-          <article class="lg:col-span-5 rounded-lg bg-surface border border-border p-6 flex flex-col gap-5">
-            <div>
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Pesan per Jenis Kebutuhan</h2>
-              <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Proporsi kategori permintaan masuk</p>
-            </div>
-
-            <div id="messageCategoryChart" class="min-h-28 flex items-center justify-center text-center text-text-secondary text-sm">Distribusi kategori dimuat dari data pesan masuk.</div>
-            </div>
-          </article>
-        </section>
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" aria-label="Analisis aktivitas">
+ <article class="lg:col-span-7 rounded-lg bg-surface border border-border p-6 flex flex-col gap-6 shadow-lg">
+  <div class="flex items-center justify-between gap-3"><div><h2 class="font-title text-title-lg text-on-surface">Grafik Kunjungan Bulanan</h2><p class="font-label text-label-sm text-text-secondary">Tren kunjungan enam bulan terakhir berdasarkan data statistik</p></div><span id="visitChartYear" class="rounded-full bg-surface-muted border border-border px-3 py-1 font-label text-label-sm text-text-secondary">—</span></div>
+  <div id="visitChart" class="grid grid-cols-6 gap-3 sm:gap-4 items-end min-h-48 pt-4" role="img" aria-label="Grafik kunjungan bulanan"><p class="col-span-6 min-h-36 flex items-center justify-center text-center text-text-secondary text-sm">Grafik akan ditampilkan setelah data statistik tersedia.</p></div>
+  <div class="flex items-center gap-2 text-xs text-text-secondary"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-gold"></span><span>Bulan berjalan</span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-primary ml-3"></span><span>Bulan sebelumnya</span></div>
+ </article>
+ <article class="lg:col-span-5 rounded-lg bg-surface border border-border p-6 flex flex-col gap-5 shadow-lg">
+  <div><h2 class="font-title text-title-lg text-on-surface">Pesan per Jenis Kebutuhan</h2><p class="font-label text-label-sm text-text-secondary">Distribusi kategori berdasarkan pesan yang diterima</p></div>
+  <div id="messageCategoryChart" class="flex flex-col gap-4 min-h-36" aria-live="polite"><p class="text-sm text-text-secondary">Distribusi kategori dimuat setelah data pesan tersedia.</p></div>
+ </article>
+</section>
 
         <!-- Pesan Masuk & Konten Terbaru Table -->
         <section id="pesan-masuk" class="flex flex-col gap-4">
@@ -892,41 +891,77 @@ async function loadDashboardMetrics() {
   });
   const messageBody=$('#latestMessagesBody');
   if (messageBody) renderLatestMessages(messageBody,messages);
-  const categoryBox=$('#messageCategoryChart');
-  if (categoryBox) categoryBox.textContent=!byTab.PesanMasuk
-    ? 'Data pesan belum dapat diakses. Periksa koneksi dan hak akses.'
-    : (messages.length
-      ? `Terdapat ${messages.length.toLocaleString('id-ID')} pesan. Buka menu Pesan Masuk untuk melihat rincian kategori.`
-      : 'Belum ada pesan masuk.');
-  const visitChart=$('#visitChart');
-  if (visitChart) visitChart.textContent=!byTab.Statistik
-    ? 'Data statistik belum dapat diakses. Periksa koneksi dan hak akses.'
-    : (stats.length
-      ? 'Data statistik berhasil dimuat. Buka menu Laporan & Pengaturan untuk melihat rincian.'
-      : 'Belum ada catatan statistik kunjungan. Pastikan pencatatan statistik pada situs publik telah diaktifkan.');
+  renderVisitChart(stats, !!byTab.Statistik);
+  renderMessageCategoryChart(messages, !!byTab.PesanMasuk);
+}
+
+function parseStatDate(value) {
+ const raw=String(value||'').trim(); if(!raw)return null;
+ const iso=raw.match(/^(\d{4})[-/](\d{1,2})/);
+ if(iso)return new Date(Number(iso[1]),Number(iso[2])-1,1);
+ const d=new Date(raw); return Number.isNaN(d.getTime())?null:new Date(d.getFullYear(),d.getMonth(),1);
+}
+function renderVisitChart(rows,available) {
+ const box=$('#visitChart'),year=$('#visitChartYear'); if(!box)return;
+ const now=new Date(); if(year)year.textContent=String(now.getFullYear());
+ if(!available){box.innerHTML='<p class="col-span-6 min-h-36 flex items-center justify-center text-center text-text-secondary text-sm">Data statistik belum dapat diakses. Periksa koneksi dan hak akses.</p>';return;}
+ const months=[];
+ for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:d.toLocaleDateString('id-ID',{month:'short'}),value:0});}
+ (rows||[]).forEach(row=>{
+  const page=normalized(row.halaman||row.Halaman||row.jenis||row.Jenis); if(/(cv|download)/.test(page))return;
+  const d=parseStatDate(row.tanggal||row.Tanggal||row.created_at||row.createdAt);if(!d)return;
+  const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,m=months.find(x=>x.key===key);
+  const amount=Number(row.jumlah??row.Jumlah??0);if(m&&Number.isFinite(amount))m.value+=amount;
+ });
+ const max=Math.max(0,...months.map(x=>x.value));
+ if(!max){box.innerHTML='<p class="col-span-6 min-h-36 flex items-center justify-center text-center text-text-secondary text-sm">Belum ada catatan kunjungan untuk enam bulan terakhir.</p>';return;}
+ box.textContent='';
+ months.forEach(m=>{
+  const col=document.createElement('div');col.className='flex flex-col items-center justify-end gap-2 min-w-0 h-44';
+  const value=document.createElement('span');value.className='font-mono text-xs text-text-secondary tabular-nums';value.textContent=m.value.toLocaleString('id-ID');
+  const track=document.createElement('div');track.className='w-full max-w-[42px] flex-1 flex items-end rounded-t-sm bg-surface-muted overflow-hidden';
+  const bar=document.createElement('div');bar.className='w-full rounded-t-sm '+(m.key===months[5].key?'bg-gold':'bg-primary');bar.style.height=Math.max(3,Math.round(m.value/max*100))+'%';bar.title=`${m.label}: ${m.value} kunjungan`;track.appendChild(bar);
+  const label=document.createElement('span');label.className='font-label text-label-sm '+(m.key===months[5].key?'text-gold':'text-text-secondary');label.textContent=m.label;
+  col.append(value,track,label);box.appendChild(col);
+ });
+}
+function renderMessageCategoryChart(rows,available) {
+ const box=$('#messageCategoryChart');if(!box)return;
+ if(!available){box.textContent='Data pesan belum dapat diakses. Periksa koneksi dan hak akses.';return;}
+ const counts=new Map();
+ (rows||[]).forEach(row=>{const name=String(row.kebutuhan||row.Kebutuhan||row.jenis||row.Jenis||'Lainnya').trim()||'Lainnya';counts.set(name,(counts.get(name)||0)+1);});
+ const sorted=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4);
+ if(!sorted.length){box.textContent='Belum ada pesan masuk untuk dihitung.';return;}
+ box.textContent='';const total=rows.length||1;
+ sorted.forEach(([name,count],i)=>{
+  const item=document.createElement('div');item.className='flex flex-col gap-1.5';
+  const line=document.createElement('div');line.className='flex justify-between gap-3 font-label text-label-sm';
+  const label=document.createElement('span');label.className='text-on-surface truncate';label.textContent=name;
+  const pct=document.createElement('span');pct.className='text-gold tabular-nums shrink-0';pct.textContent=Math.round(count/total*100)+'%';line.append(label,pct);
+  const track=document.createElement('div');track.className='w-full h-2.5 rounded-full bg-surface-muted overflow-hidden';
+  const bar=document.createElement('div');bar.className='h-full rounded-full '+(i===0?'bg-gold':'bg-primary');bar.style.width=(count/total*100)+'%';track.appendChild(bar);
+  item.append(line,track);box.appendChild(item);
+ });
+ const note=document.createElement('p');note.className='text-xs text-text-secondary pt-1';note.textContent=`Berdasarkan ${rows.length.toLocaleString('id-ID')} pesan masuk.`;box.appendChild(note);
 }
 function renderLatestMessages(body,rows) {
-  body.textContent='';
-  const latest=[...rows].slice(-5).reverse();
-  if (!latest.length) {
-    const tr=makeElement('tr',undefined,body);
-    const td=makeElement('td','Belum ada pesan masuk.',tr);
-    td.colSpan=5;td.className='px-6 py-8 text-center text-text-secondary';
-    return;
-  }
-  latest.forEach(row=>{
-    const tr=makeElement('tr',undefined,body);
-    const sender=row.nama||row.Nama||row.pengirim||row.Pengirim||'Pengirim';
-    const institution=row.instansi||row.Instansi||'';
-    const need=row.kebutuhan||row.Kebutuhan||row.jenis||row.Jenis||'-';
-    const date=row.tanggal||row.Tanggal||row.created_at||row.createdAt||'-';
-    const status=row.status||row.Status||'Baru';
-    [sender,institution,need,date,status].forEach(value=>{
-      const td=makeElement('td',value,tr);
-      td.className='px-6 py-4 text-sm text-text-secondary';
-    });
-  });
+ body.textContent='';const latest=[...rows].slice(-5).reverse();
+ if(!latest.length){const tr=makeElement('tr',undefined,body),td=makeElement('td','Belum ada pesan masuk.',tr);td.colSpan=5;td.className='px-6 py-8 text-center text-text-secondary';return;}
+ latest.forEach(row=>{
+  const tr=makeElement('tr',undefined,body);tr.className='hover:bg-surface-elevated transition-colors';
+  const sender=row.nama||row.Nama||row.pengirim||row.Pengirim||'Pengirim',inst=row.instansi||row.Instansi||'';
+  const td1=makeElement('td',undefined,tr);td1.className='px-6 py-4';
+  const wrap=makeElement('div',undefined,td1);wrap.className='flex flex-col';
+  const nm=makeElement('span',sender,wrap);nm.className='font-title text-title-md text-on-surface';
+  const org=makeElement('span',inst,wrap);org.className='font-label text-label-sm text-text-secondary';
+  [row.kebutuhan||row.Kebutuhan||row.jenis||row.Jenis||'-',row.tanggal||row.Tanggal||row.created_at||row.createdAt||'-'].forEach(v=>{const td=makeElement('td',v,tr);td.className='px-6 py-4 text-sm text-text-secondary';});
+  const status=String(row.status||row.Status||'Baru'),st=makeElement('td',undefined,tr);st.className='px-6 py-4';
+  const badge=makeElement('span',status,st);badge.className='inline-flex items-center rounded-full px-3 py-1 font-label text-label-sm '+(normalized(status)==='baru'?'bg-primary text-on-primary':normalized(status)==='selesai'?'bg-success text-on-success':'bg-gold text-on-gold');
+  const act=makeElement('td',undefined,tr);act.className='px-6 py-4 text-right';
+  const btn=makeElement('button','Buka Detail',act);btn.type='button';btn.className='font-label text-label-sm text-gold hover:underline';btn.addEventListener('click',()=>navigateAdmin('pesan-masuk'));
+ });
 }
+
 async function buka(tab) {
   activeTab=tab;
   const container=$('#isi');
