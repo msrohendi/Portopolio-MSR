@@ -653,17 +653,26 @@ function setBusy(button, busy, busyText='Memproses…') {
   }
 }
 function getGasUrl() {
-  if (typeof GAS_URL !== 'undefined' && GAS_URL) return String(GAS_URL).trim();
+  if (typeof GAS_URL !== 'undefined' && GAS_URL) {
+    const value=String(GAS_URL).trim();
+    if (/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(value)) return value;
+    throw new Error('GAS_URL tidak valid. Gunakan URL deployment Google Apps Script yang berakhiran /exec.');
+  }
   throw new Error('URL Google Apps Script belum dikonfigurasi. Periksa file config.js dan variabel GAS_URL.');
 }
 async function api(action, data={}) {
   authMessage('');
   if ($('#info')) setText('#info','Menghubungi server…');
+  let controller;
+  let timeoutId;
   try {
+    controller = new AbortController();
+    timeoutId = setTimeout(() => controller.abort(), 20000);
     const response = await fetch(getGasUrl(), {
       method: 'POST',
       redirect: 'follow',
       cache: 'no-store',
+      signal: controller.signal,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action, data, token: S.getItem('token') || '' })
     });
@@ -673,7 +682,7 @@ async function api(action, data={}) {
     try { result = JSON.parse(raw); }
     catch (_) { throw new Error('Respons server bukan JSON. Periksa URL deployment Web App dan izin akses Apps Script.'); }
     if (!result || typeof result !== 'object') throw new Error('Format respons server tidak valid.');
-    if (result.message === 'SESI' && !['login','keluar'].includes(action)) {
+    if ((result.message === 'SESI' || result.code === 'SESI' || result.error === 'SESSION_EXPIRED') && !['login','keluar'].includes(action)) {
       S.removeItem('token');
       showLogin('Sesi telah berakhir. Silakan masuk kembali.');
       return { ok:false, message:'SESI' };
@@ -681,10 +690,14 @@ async function api(action, data={}) {
     if ($('#info')) setText('#info', result.message || '');
     return result;
   } catch (error) {
-    const message = error && error.message ? error.message : 'Koneksi ke server gagal.';
+    const message = error && error.name === 'AbortError'
+      ? 'Permintaan melewati batas waktu 20 detik. Periksa koneksi atau server.'
+      : (error && error.message ? error.message : 'Koneksi ke server gagal.');
     if ($('#info')) setText('#info', message);
     if ($('#authView') && !$('#authView').hidden) authMessage(message);
     return { ok:false, message };
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 }
 function makeElement(tag, text, parent=$('#isi')) {
@@ -777,6 +790,7 @@ async function mulai() {
   routeAdminHash();
 }
 function showDashboard() {
+  activeTab='Ringkasan';
   if ($('#appView')) $('#appView').hidden=false;
   if ($('#legacyView')) $('#legacyView').hidden=true;
   if (window.lucide) lucide.createIcons();
@@ -866,7 +880,12 @@ async function loadDashboardMetrics() {
     if (date===monthKey && !/(cv|download)/.test(page)) visits+=Number.isFinite(amount)?amount:0;
     if (/(cv|download)/.test(page)) downloads+=Number.isFinite(amount)?amount:0;
   });
-  const metricValues={visits:visits.toLocaleString('id-ID'),downloads:downloads.toLocaleString('id-ID'),newMessages:newMessages.toLocaleString('id-ID'),published:published.toLocaleString('id-ID')};
+  const metricValues={
+    visits:byTab.Statistik ? visits.toLocaleString('id-ID') : '—',
+    downloads:byTab.Statistik ? downloads.toLocaleString('id-ID') : '—',
+    newMessages:byTab.PesanMasuk ? newMessages.toLocaleString('id-ID') : '—',
+    published:CONTENT_TABS.some(tab=>byTab[tab]) ? published.toLocaleString('id-ID') : '—'
+  };
   Object.entries(metricValues).forEach(([key,value])=>{
     const node=$(`[data-admin-metric="${key}"]`);
     if (node) node.textContent=value;
@@ -874,13 +893,17 @@ async function loadDashboardMetrics() {
   const messageBody=$('#latestMessagesBody');
   if (messageBody) renderLatestMessages(messageBody,messages);
   const categoryBox=$('#messageCategoryChart');
-  if (categoryBox) categoryBox.textContent=messages.length
-    ? `Terdapat ${messages.length.toLocaleString('id-ID')} pesan. Buka menu Pesan Masuk untuk melihat rincian kategori.`
-    : 'Belum ada pesan masuk.';
+  if (categoryBox) categoryBox.textContent=!byTab.PesanMasuk
+    ? 'Data pesan belum dapat diakses. Periksa koneksi dan hak akses.'
+    : (messages.length
+      ? `Terdapat ${messages.length.toLocaleString('id-ID')} pesan. Buka menu Pesan Masuk untuk melihat rincian kategori.`
+      : 'Belum ada pesan masuk.');
   const visitChart=$('#visitChart');
-  if (visitChart) visitChart.textContent=stats.length
-    ? 'Data statistik berhasil dimuat. Buka menu Laporan & Pengaturan untuk melihat rincian.'
-    : 'Belum ada catatan statistik kunjungan. Pastikan pencatatan statistik pada situs publik telah diaktifkan.';
+  if (visitChart) visitChart.textContent=!byTab.Statistik
+    ? 'Data statistik belum dapat diakses. Periksa koneksi dan hak akses.'
+    : (stats.length
+      ? 'Data statistik berhasil dimuat. Buka menu Laporan & Pengaturan untuk melihat rincian.'
+      : 'Belum ada catatan statistik kunjungan. Pastikan pencatatan statistik pada situs publik telah diaktifkan.');
 }
 function renderLatestMessages(body,rows) {
   body.textContent='';
