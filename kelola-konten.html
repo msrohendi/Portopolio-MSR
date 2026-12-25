@@ -1,9 +1,11 @@
-<!DOCTYPE html><html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kelola Konten Admin — MSR Kang Uchie</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kelola Konten Admin — MSR Kang Uchie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -95,7 +97,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <style>/* ==========================================================================
+<style>/* ==========================================================================
    MSR Kang Uchie — Day / Light Theme (Versi Siang)
    Activated when <html data-theme="light"> is set.
    Default (no attribute or data-theme="dark") remains Executive Modern Dark.
@@ -288,267 +290,153 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
   background-color: #E2E8F0 !important;
 }
 </style>
-  <script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get("theme")||localStorage.getItem("msr_theme")||"dark";document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){}})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
-  <style>
+<script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get("theme")||localStorage.getItem("msr_theme")||"dark";document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){}})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+<style>
     [hidden] { display: none !important; }
   </style>
-</head>
+<script src="config.js"></script></head>
 <body class="bg-background text-on-background font-body antialiased">
-  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
-
-    <!-- Admin Sidebar (Parity with DasborAdminDesktop) -->
-    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-muted border-r border-border flex flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
-      <div class="flex flex-col gap-8">
-        <div class="flex items-center gap-3">
-          <img src="images/image_1.png" alt="Logo MSR – Mandiri Sukses Reputasi Indonesia" class="w-10 h-10 rounded-full object-cover border border-gold/60 shrink-0">
-          <div class="flex flex-col">
-            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Panel Admin</span>
-            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">MSR Kang Uchie</span>
-          </div>
-        </div>
-
-        <nav aria-label="Navigasi Admin" class="flex flex-col gap-2">
-          <a href="#dasbor" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
-            <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
-            <span data-design-text-token="label-lg">Dasbor</span>
-          </a>
-          <a href="#kelola-konten" class="flex items-center gap-3 rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-lg">
-            <i data-lucide="file-text" class="w-4 h-4 text-gold" aria-hidden="true"></i>
-            <span data-design-text-token="label-lg">Kelola Konten</span>
-          </a>
-          <a href="#pesan-masuk" class="flex items-center justify-between rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
-            <span class="flex items-center gap-3">
-              <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
-              <span data-design-text-token="label-lg">Pesan Masuk</span>
-            </span>
-            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-gold text-on-gold font-mono text-label-sm tabular-nums">3</span>
-          </a>
-          <a href="#laporan" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors">
-            <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
-            <span data-design-text-token="label-lg">Laporan &amp; Pengaturan</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="flex flex-col gap-2 pt-6 border-t border-border-subtle">
-        <a href="#beranda" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-gold px-4 py-2 font-label text-label-sm transition-colors">
-          <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
-          <span data-design-text-token="label-sm">Lihat Situs Publik</span>
-        </a>
-        <button type="button" class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm transition-colors text-left">
-          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
-          <span data-design-text-token="label-sm">Keluar Sesi</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <header class="h-20 border-b border-border-subtle px-8 flex items-center justify-between gap-4 bg-background">
-        <div>
-          <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Kelola Konten</h1>
-          <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Atur portofolio, artikel, publikasi, sertifikat, dan dokumentasi kegiatan.</p>
-        </div>
-
-        <div class="flex items-center gap-4">
-
-          <div class="flex items-center gap-1.5" data-msr-controls="true">
-            <button type="button" onclick="msrToggleTheme()" data-msr-theme-btn="true" aria-label="Ganti tema Siang atau Malam" class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-label text-label-sm text-on-surface hover:border-gold transition-colors">
-              <i data-lucide="sun" class="w-3.5 h-3.5 text-gold" aria-hidden="true"></i>
-              <span data-msr-theme-label="true">Siang</span>
-            </button>
-            <div class="inline-flex items-center rounded-full border border-border bg-surface p-0.5" role="group" aria-label="Pilih Bahasa">
-              <button type="button" onclick="msrSetLang(&#39;id&#39;)" data-msr-lang-btn="id" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold">ID</button>
-              <button type="button" onclick="msrSetLang(&#39;en&#39;)" data-msr-lang-btn="en" class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface">EN</button>
-            </div>
-          </div>
-          <button type="button" onclick="toggleEditor(true)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:bg-on-gold-container transition-colors">
-            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
-            <span data-design-text-token="label-lg">Tambah Konten</span>
-          </button>
-          <div class="flex items-center gap-2.5 pl-4 border-l border-border">
-            <div class="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center">
-              <i data-lucide="user" class="w-4 h-4 text-gold" aria-hidden="true"></i>
-            </div>
-            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">M. Sanusi Rohendi</span>
-          </div>
-        </div>
-      </header>
-
-      <main class="p-8 flex flex-col gap-6">
-        <!-- Module Filter Tabs -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" class="rounded-full bg-gold text-on-gold px-4 py-2 font-label text-label-sm">Semua Konten</button>
-          <button type="button" class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm">Portofolio &amp; Inovasi</button>
-          <button type="button" class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm">Artikel &amp; Publikasi</button>
-          <button type="button" class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm">Sertifikat</button>
-          <button type="button" class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm">Kegiatan</button>
-        </div>
-
-        <!-- Searchable Table -->
-        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-lg bg-surface border border-border overflow-hidden shadow-lg">
-          <div class="p-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="relative flex-1 max-w-sm">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" aria-hidden="true">
-                <i data-lucide="search" class="w-4 h-4"></i>
-              </span>
-              <input type="search" placeholder="Cari judul, modul, atau status..." class="w-full rounded-DEFAULT bg-surface-muted border border-border pl-10 pr-4 py-2 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
-            </div>
-            <div class="flex items-center gap-3">
-              <select aria-label="Filter status" class="rounded-DEFAULT bg-surface-muted border border-border px-3 py-2 font-label text-label-sm text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
-                <option>Semua Status</option>
-                <option>Terbit</option>
-                <option>Draf</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-surface-muted border-b border-border">
-                  <th scope="col" class="px-6 py-3.5 font-label text-label-sm text-text-secondary">Judul Konten</th>
-                  <th scope="col" class="px-6 py-3.5 font-label text-label-sm text-text-secondary">Modul</th>
-                  <th scope="col" class="px-6 py-3.5 font-label text-label-sm text-text-secondary">Diperbarui</th>
-                  <th scope="col" class="px-6 py-3.5 font-label text-label-sm text-text-secondary">Status</th>
-                  <th scope="col" class="px-6 py-3.5 font-label text-label-sm text-text-secondary text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-border-subtle">
-                <tr class="hover:bg-surface-elevated transition-colors">
-                  <td class="px-6 py-4 font-title text-title-md text-on-surface">Dashboard Pemantauan Tindak Lanjut Pengawasan</td>
-                  <td class="px-6 py-4 font-body text-body-md text-text-secondary">Inovasi Digital</td>
-                  <td class="px-6 py-4 font-mono text-mono-md text-text-secondary tabular-nums">20 Des 2026</td>
-                  <td class="px-6 py-4">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-success text-on-success px-3 py-1 font-label text-label-sm">
-                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                      <span>Terbit</span>
-                    </span>
-                  </td>
-                  <td class="px-6 py-4 text-right">
-                    <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="toggleEditor(true)" class="font-label text-label-sm text-gold hover:underline">Ubah</button>
-                      <button type="button" class="font-label text-label-sm text-on-danger bg-danger px-2.5 py-1 rounded-full hover:opacity-90">Hapus</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="hover:bg-surface-elevated transition-colors">
-                  <td class="px-6 py-4 font-title text-title-md text-on-surface">Membangun Budaya Sadar Risiko di Pemda</td>
-                  <td class="px-6 py-4 font-body text-body-md text-text-secondary">Artikel</td>
-                  <td class="px-6 py-4 font-mono text-mono-md text-text-secondary tabular-nums">18 Des 2026</td>
-                  <td class="px-6 py-4">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-success text-on-success px-3 py-1 font-label text-label-sm">
-                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                      <span>Terbit</span>
-                    </span>
-                  </td>
-                  <td class="px-6 py-4 text-right">
-                    <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="toggleEditor(true)" class="font-label text-label-sm text-gold hover:underline">Ubah</button>
-                      <button type="button" class="font-label text-label-sm text-on-danger bg-danger px-2.5 py-1 rounded-full hover:opacity-90">Hapus</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="hover:bg-surface-elevated transition-colors">
-                  <td class="px-6 py-4 font-title text-title-md text-on-surface">Modul Pelatihan Audit Intern Berbasis Risiko</td>
-                  <td class="px-6 py-4 font-body text-body-md text-text-secondary">Publikasi</td>
-                  <td class="px-6 py-4 font-mono text-mono-md text-text-secondary tabular-nums">12 Des 2026</td>
-                  <td class="px-6 py-4">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-warning text-on-warning px-3 py-1 font-label text-label-sm">
-                      <i data-lucide="file-edit" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                      <span>Draf</span>
-                    </span>
-                  </td>
-                  <td class="px-6 py-4 text-right">
-                    <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="toggleEditor(true)" class="font-label text-label-sm text-gold hover:underline">Ubah</button>
-                      <button type="button" class="font-label text-label-sm text-on-danger bg-danger px-2.5 py-1 rounded-full hover:opacity-90">Hapus</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Inline Add / Edit Form with File Dropzone -->
-        <section id="contentEditor" class="rounded-lg bg-surface border border-border p-6 shadow-xl flex flex-col gap-5">
-          <div class="flex items-center justify-between border-b border-border-subtle pb-4">
-            <div>
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Formulir Tambah / Ubah Konten</h2>
-              <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Berkas unggahan disimpan ke folder Google Drive sesuai kategori.</p>
-            </div>
-            <button type="button" onclick="toggleEditor(false)" aria-label="Tutup formulir" class="w-9 h-9 rounded-full border border-border bg-surface-muted flex items-center justify-center text-text-secondary hover:text-on-surface">
-              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <form class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <label class="flex flex-col gap-2">
-              <span class="font-label text-label-lg text-on-surface">Judul Konten *</span>
-              <input type="text" placeholder="Masukkan judul karya atau artikel..." class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
-            </label>
-
-            <div class="grid grid-cols-2 gap-4">
-              <label class="flex flex-col gap-2">
-                <span class="font-label text-label-lg text-on-surface">Modul *</span>
-                <select class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
-                  <option>Portofolio</option>
-                  <option>Artikel</option>
-                  <option>Publikasi</option>
-                  <option>Sertifikat</option>
-                  <option>Kegiatan</option>
-                  <option>Inovasi</option>
-                </select>
-              </label>
-
-              <label class="flex flex-col gap-2">
-                <span class="font-label text-label-lg text-on-surface">Status</span>
-                <select class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
-                  <option>Draf</option>
-                  <option>Terbit</option>
-                </select>
-              </label>
-            </div>
-
-            <label class="md:col-span-2 flex flex-col gap-2">
-              <span class="font-label text-label-lg text-on-surface">Ringkasan / Isi Konten</span>
-              <textarea rows="3" placeholder="Tuliskan ringkasan atau isi lengkap..." class="w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none"></textarea>
-            </label>
-
-            <!-- File Dropzone -->
-            <div class="md:col-span-2 flex flex-col gap-2">
-              <span class="font-label text-label-lg text-on-surface">Unggah Berkas / Gambar Sampul (PDF, JPG, PNG)</span>
-              <div class="rounded-lg border-2 border-dashed border-border bg-surface-muted p-6 flex flex-col items-center justify-center text-center gap-2 hover:border-gold transition-colors cursor-pointer">
-                <i data-lucide="upload-cloud" class="w-8 h-8 text-gold" aria-hidden="true"></i>
-                <p class="font-body text-body-md text-on-surface">Tarik berkas ke sini atau <span class="text-gold font-semibold">pilih dari perangkat</span></p>
-                <span class="font-label text-label-sm text-text-secondary">Maksimal 5 MB. Dokumen rahasia penugasan tidak boleh diunggah.</span>
-              </div>
-            </div>
-
-            <div class="md:col-span-2 flex items-center justify-end gap-3 pt-2">
-              <button type="button" class="rounded-full border border-border bg-surface-muted text-on-surface px-6 py-2.5 font-label text-label-lg hover:border-gold">Simpan Draf</button>
-              <button type="button" class="rounded-full bg-gold text-on-gold px-6 py-2.5 font-label text-label-lg hover:bg-on-gold-container">Terbitkan Konten</button>
-            </div>
-          </form>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <script>
+<div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Admin Sidebar (Parity with DasborAdminDesktop) -->
+<aside class="w-64 shrink-0 min-h-[1024px] bg-surface-muted border-r border-border flex flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3">
+<img alt="Logo MSR – Mandiri Sukses Reputasi Indonesia" class="w-10 h-10 rounded-full object-cover border border-gold/60 shrink-0" src="images/image_1.png"/>
+<div class="flex flex-col">
+<span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Panel Admin</span>
+<span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">MSR Kang Uchie</span>
+</div>
+</div>
+<nav aria-label="Navigasi Admin" class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors" href="admin.html#dasbor/">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="layout-dashboard"></i>
+<span data-design-text-token="label-lg">Dasbor</span>
+</a>
+<a class="flex items-center gap-3 rounded-DEFAULT bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-lg" href="kelola-konten.html">
+<i aria-hidden="true" class="w-4 h-4 text-gold" data-lucide="file-text"></i>
+<span data-design-text-token="label-lg">Kelola Konten</span>
+</a>
+<a class="flex items-center justify-between rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors" href="admin.html#pesan-masuk/">
+<span class="flex items-center gap-3">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="inbox"></i>
+<span data-design-text-token="label-lg">Pesan Masuk</span>
+</span>
+<span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-gold text-on-gold font-mono text-label-sm tabular-nums">3</span>
+</a>
+<a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors" href="admin.html#laporan/">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="bar-chart-3"></i>
+<span data-design-text-token="label-lg">Laporan &amp; Pengaturan</span>
+</a>
+<a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors" href="admin.html#pengaturan/"><i aria-hidden="true" class="w-4 h-4" data-lucide="settings"></i><span>Pengaturan</span></a></nav>
+</div>
+<div class="flex flex-col gap-2 pt-6 border-t border-border-subtle">
+<a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-gold px-4 py-2 font-label text-label-sm transition-colors" href="#beranda">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="external-link"></i>
+<span data-design-text-token="label-sm">Lihat Situs Publik</span>
+</a>
+<button class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm transition-colors text-left" id="contentLogout" type="button">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="log-out"></i>
+<span data-design-text-token="label-sm">Keluar Sesi</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col min-w-0">
+<header class="h-20 border-b border-border-subtle px-8 flex items-center justify-between gap-4 bg-background">
+<div>
+<h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Kelola Konten</h1>
+<p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Atur portofolio, artikel, publikasi, sertifikat, dan dokumentasi kegiatan.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5" data-msr-controls="true">
+<button aria-label="Ganti tema Siang atau Malam" class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-label text-label-sm text-on-surface hover:border-gold transition-colors" data-msr-theme-btn="true" onclick="msrToggleTheme()" type="button">
+<i aria-hidden="true" class="w-3.5 h-3.5 text-gold" data-lucide="sun"></i>
+<span data-msr-theme-label="true">Siang</span>
+</button>
+<div aria-label="Pilih Bahasa" class="inline-flex items-center rounded-full border border-border bg-surface p-0.5" role="group">
+<button class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors bg-gold text-on-gold" data-msr-lang-btn="id" onclick="msrSetLang('id')" type="button">ID</button>
+<button class="rounded-full px-2.5 py-1 font-label text-label-sm transition-colors text-text-secondary hover:text-on-surface" data-msr-lang-btn="en" onclick="msrSetLang('en')" type="button">EN</button>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:bg-on-gold-container transition-colors" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" onclick="toggleEditor(true)" type="button">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="plus"></i>
+<span data-design-text-token="label-lg">Tambah Konten</span>
+</button>
+<div class="flex items-center gap-2.5 pl-4 border-l border-border">
+<div class="w-9 h-9 rounded-full bg-surface border border-border flex items-center justify-center">
+<i aria-hidden="true" class="w-4 h-4 text-gold" data-lucide="user"></i>
+</div>
+<span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">M. Sanusi Rohendi</span>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4 sm:p-6 lg:p-8"><div aria-live="polite" class="hidden rounded-lg border border-border bg-surface px-4 py-3 text-sm text-text-secondary" id="contentManagerNotice" role="status"></div>
+<!-- Module Filter Tabs -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="rounded-full bg-gold text-on-gold px-4 py-2 font-label text-label-sm" id="filter-all" type="button">Semua Konten</button>
+<button class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm" id="filter-portfolio" type="button">Portofolio &amp; Inovasi</button>
+<button class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm" id="filter-articles" type="button">Artikel &amp; Publikasi</button>
+<button class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm" id="filter-certificates" type="button">Sertifikat</button>
+<button class="rounded-full bg-surface border border-border text-text-secondary hover:text-on-surface px-4 py-2 font-label text-label-sm" id="filter-activities" type="button">Kegiatan</button>
+</div>
+<!-- Searchable Table -->
+<div class="rounded-lg bg-surface border border-border overflow-hidden shadow-lg" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+<div class="p-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="relative flex-1 max-w-sm">
+<span aria-hidden="true" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none">
+<i class="w-4 h-4" data-lucide="search"></i>
+</span>
+<input class="w-full rounded-DEFAULT bg-surface-muted border border-border pl-10 pr-4 py-2 text-body-md text-on-surface placeholder:text-text-secondary/60 focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none" id="contentSearch" placeholder="Cari judul, modul, atau status..." type="search"/>
+</div>
+<div class="flex items-center gap-3">
+<select aria-label="Filter status" class="rounded-DEFAULT bg-surface-muted border border-border px-3 py-2 font-label text-label-sm text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none" id="contentStatusFilter">
+<option>Semua Status</option>
+<option>Terbit</option>
+<option>Draf</option>
+</select>
+<button class="rounded-DEFAULT border border-border bg-surface-muted px-3 py-2 font-label text-label-sm text-on-surface hover:border-gold" id="contentRefreshButton" type="button">Segarkan</button><button class="rounded-DEFAULT border border-border bg-surface-muted px-3 py-2 font-label text-label-sm text-on-surface hover:border-gold" id="contentCsvButton" type="button">Unduh CSV</button><button class="rounded-DEFAULT border border-border bg-surface-muted px-3 py-2 font-label text-label-sm text-on-surface hover:border-gold" id="contentPrintButton" type="button">Cetak / PDF</button></div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-muted border-b border-border">
+<th class="px-6 py-3.5 font-label text-label-sm text-text-secondary" scope="col">Judul Konten</th>
+<th class="px-6 py-3.5 font-label text-label-sm text-text-secondary" scope="col">Modul</th>
+<th class="px-6 py-3.5 font-label text-label-sm text-text-secondary" scope="col">Diperbarui</th>
+<th class="px-6 py-3.5 font-label text-label-sm text-text-secondary" scope="col">Status</th>
+<th class="px-6 py-3.5 font-label text-label-sm text-text-secondary text-right" scope="col">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle" id="contentTableBody"><tr><td class="px-6 py-8 text-center text-text-secondary" colspan="5">Memuat data konten dari server…</td></tr></tbody>
+</table>
+</div>
+</div>
+<!-- Inline Add / Edit Form with File Dropzone -->
+<section class="rounded-lg bg-surface border border-border p-6 shadow-xl flex flex-col gap-5" hidden="True" id="contentEditor">
+<div class="flex items-center justify-between border-b border-border-subtle pb-4">
+<div>
+<h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg" id="contentEditorTitle">Formulir Tambah / Ubah Konten</h2>
+<p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Berkas unggahan disimpan ke folder Google Drive sesuai kategori.</p>
+</div>
+<button aria-label="Tutup formulir" class="w-9 h-9 rounded-full border border-border bg-surface-muted flex items-center justify-center text-text-secondary hover:text-on-surface" id="contentEditorClose" onclick="window.toggleEditor(false)" type="button">
+<i aria-hidden="true" class="w-4 h-4" data-lucide="x"></i>
+</button>
+</div>
+<div id="contentEditorBody"></div>
+</section>
+</main>
+</div>
+</div>
+<script>
     function toggleEditor(show) {
       document.getElementById('contentEditor').hidden = !show;
     }
   </script>
-
-  <script>
+<script>
     (function() {
       const MSR_DICT = {"Kelola Konten Admin — MSR Kang Uchie":"Admin Content Management — MSR Kang Uchie","Portofolio":"Portfolio","Publikasi":"Publication","Portofolio & Inovasi":"Portfolio & Innovation","Panel Admin":"Admin Panel","Dasbor":"Dashboard","Kelola Konten":"Manage Content","Pesan Masuk":"Inbox","Laporan & Pengaturan":"Reports & Settings","Pengaturan":"Settings","Lihat Situs Publik":"View Public Site","Keluar Sesi":"Sign Out","Tambah Konten":"Add Content","Tambah":"Add","Semua":"All","Audit Intern":"Internal Audit","Pelatihan":"Training","Dashboard Pemantauan Tindak Lanjut Pengawasan":"Oversight Follow-Up Monitoring Dashboard","Inovasi Digital":"Digital Innovation","Status":"Status","Terbit":"Published","Semua Konten":"All Content","Artikel":"Articles","Membangun Budaya Sadar Risiko di Pemda":"Building a Risk-Aware Culture in Local Government","Pelatihan Audit Intern Berbasis Risiko":"Risk-Based Internal Audit Training","Lihat":"View","Des":"Dec","20 Des 2026":"Dec 20, 2026","18 Des 2026":"Dec 18, 2026","12 Des 2026":"Dec 12, 2026","Atur portofolio, artikel, publikasi, sertifikat, dan dokumentasi kegiatan.":"Manage portfolio, articles, publications, certificates, and activity documentation.","Artikel & Publikasi":"Articles & Publications","Sertifikat":"Certificates","Kegiatan":"Activities","Semua Status":"All Statuses","Draf":"Draft","Judul Konten":"Content Title","Modul":"Module","Diperbarui":"Updated","Aksi":"Actions","Ubah":"Edit","Hapus":"Delete","Formulir Tambah / Ubah Konten":"Add / Edit Content Form","Tambah / Ubah Konten":"Add / Edit Content","Berkas unggahan disimpan ke folder Google Drive sesuai kategori.":"Uploaded files are saved to the corresponding Google Drive category folder.","Judul Konten *":"Content Title *","Modul *":"Module *","Inovasi":"Innovation","Ringkasan / Isi Konten":"Summary / Content Body","Unggah Berkas / Gambar Sampul (PDF, JPG, PNG)":"Upload File / Cover Image (PDF, JPG, PNG)","Tarik berkas ke sini atau":"Drag file here or","pilih dari perangkat":"choose from device","Maksimal 5 MB. Dokumen rahasia penugasan tidak boleh diunggah.":"Maximum 5 MB. Confidential assignment documents must not be uploaded.","Simpan Draf":"Save Draft","Terbitkan Konten":"Publish Content","Masuk":"Sign In"};
       const MSR_PLACEHOLDERS = {"Cari judul, modul, atau status...":"Search title, module, or status...","Masukkan judul karya atau artikel...":"Enter work or article title...","Tuliskan ringkasan atau isi lengkap...":"Write summary or full content..."};
@@ -678,6 +566,230 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
       });
     })();
   </script>
-
-
-</body></html>
+<div aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-md rounded-lg border border-border bg-surface-elevated px-4 py-3 text-sm text-on-surface shadow-xl" id="contentToast" role="status"></div><script>
+(function(){
+'use strict';
+const $=(q,root=document)=>root.querySelector(q);
+const TOKEN_KEY='token';
+const TOKEN=sessionStorage.getItem(TOKEN_KEY)||'';
+const CONTENT_TABS=['Pengalaman','Portofolio','Publikasi','Kegiatan','Artikel','Sertifikat','Dokumen'];
+const CACHE={};
+let allRows=[], activeCategory='all', currentEdit=null, selectedFile=null, busy=false;
+const GROUPS={
+ all:CONTENT_TABS,
+ portfolio:['Portofolio','Pengalaman','Dokumen'],
+ articles:['Artikel','Publikasi'],
+ certificates:['Sertifikat'],
+ activities:['Kegiatan']
+};
+const LABELS={Pengalaman:'Pengalaman',Portofolio:'Portofolio & Inovasi',Publikasi:'Publikasi',Kegiatan:'Kegiatan',Artikel:'Artikel',Sertifikat:'Sertifikat',Dokumen:'Dokumen'};
+const FILE_KEYS={Portofolio:'gambar',Publikasi:'berkas',Kegiatan:'foto',Artikel:null,Sertifikat:'berkas'};
+const $notice=$('#contentManagerNotice'),$tbody=$('#contentTableBody'),$editor=$('#contentEditor'),$editorBody=$('#contentEditorBody'),$toast=$('#contentToast');
+function notify(msg,error=false){
+ if(!$toast)return;
+ $toast.textContent=msg;$toast.classList.remove('hidden');
+ $toast.style.borderColor=error?'#DC2626':'';
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>$toast.classList.add('hidden'),4500);
+}
+function notice(msg,error=false){
+ if(!$notice)return;
+ $notice.textContent=msg||'';$notice.classList.toggle('hidden',!msg);
+ $notice.style.borderColor=error?'#DC2626':'';
+}
+function setBusy(btn,on,label){
+ if(!btn)return;
+ if(on){btn.dataset.oldText=btn.textContent;btn.disabled=true;btn.textContent=label||'Memproses…';btn.classList.add('opacity-60','cursor-wait');}
+ else{btn.disabled=false;btn.textContent=btn.dataset.oldText||btn.textContent;btn.classList.remove('opacity-60','cursor-wait');}
+}
+function gasUrl(){
+ if(typeof GAS_URL==='undefined'||!GAS_URL)throw new Error('GAS_URL tidak ditemukan. Pastikan config.js berada satu folder dengan kelola-konten.html.');
+ const u=String(GAS_URL).trim();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(u))throw new Error('GAS_URL tidak valid. Gunakan URL deployment /exec.');
+ return u;
+}
+async function api(action,data={}){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ try{
+  const response=await fetch(gasUrl(),{method:'POST',redirect:'follow',cache:'no-store',signal:controller.signal,
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({action,data,token:sessionStorage.getItem(TOKEN_KEY)||''})});
+  const raw=await response.text();let result;
+  try{result=JSON.parse(raw);}catch(e){throw new Error('Respons server bukan JSON. Periksa URL Apps Script dan izin deployment.');}
+  if(!response.ok)throw new Error('Server HTTP '+response.status);
+  if(!result||typeof result!=='object')throw new Error('Format respons server tidak valid.');
+  if(result.message==='SESI'||result.code==='SESI'){
+   sessionStorage.removeItem(TOKEN_KEY);
+   notify('Sesi administrator berakhir. Silakan login kembali.',true);
+   setTimeout(()=>location.replace('admin.html'),900);
+   return {ok:false,message:'SESI'};
+  }
+  return result;
+ }catch(e){
+  throw new Error(e.name==='AbortError'?'Permintaan ke server melewati batas waktu.':(e.message||'Koneksi gagal.'));
+ }finally{clearTimeout(timer);}
+}
+function rowsOf(r){return Array.isArray(r&&r.baris)?r.baris:[];}
+function titleOf(tab,row){
+ return row.judul_id||row.peran_id||row.nomor||row.nama||row.judul_en||'(Tanpa judul)';
+}
+function dateOf(row){return row.diubah_pada||row.tanggal||row.waktu||row.tahun||row.mulai||'';}
+function fmtDate(v){
+ if(!v)return '—';
+ const d=new Date(v);if(Number.isNaN(d.getTime()))return String(v);
+ return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+}
+function statusOf(row){return row.status||'Draf';}
+function groupLabel(tab){return LABELS[tab]||tab;}
+function setCategory(key){
+ activeCategory=key;
+ const ids={all:'filter-all',portfolio:'filter-portfolio',articles:'filter-articles',certificates:'filter-certificates',activities:'filter-activities'};
+ Object.entries(ids).forEach(([k,id])=>{
+  const b=$('#'+id);if(!b)return;
+  b.classList.toggle('bg-gold',k===key);b.classList.toggle('text-on-gold',k===key);
+  b.classList.toggle('text-text-secondary',k!==key);
+  b.classList.toggle('bg-surface',k!==key);
+ });
+ draw();
+}
+async function loadAll(force=false){
+ if(!TOKEN){notice('Sesi admin tidak ditemukan. Silakan masuk melalui halaman admin.',true);setTimeout(()=>location.replace('admin.html'),900);return;}
+ if($tbody)$tbody.innerHTML='<tr><td colspan="5" class="px-6 py-8 text-center text-text-secondary">Memuat data konten dari Google Sheets…</td></tr>';
+ notice('Menghubungkan ke Google Apps Script…');
+ const results=await Promise.all(CONTENT_TABS.map(async tab=>{
+  if(!force&&CACHE[tab])return {tab,result:CACHE[tab]};
+  try{const result=await api('daftar',{tab});if(result.ok)CACHE[tab]=result;return {tab,result};}
+  catch(error){return {tab,error};}
+ }));
+ allRows=[];
+ const failed=[];
+ results.forEach(item=>{
+  if(item.error||!item.result||!item.result.ok){failed.push(item.tab);return;}
+  rowsOf(item.result).forEach(row=>allRows.push({tab:item.tab,row,columns:item.result.kolom||Object.keys(row)}));
+ });
+ draw();
+ if(failed.length===CONTENT_TABS.length)notice('Gagal memuat data. '+failed.join(', ')+'. '+(results.find(x=>x.error)?.error?.message||''),true);
+ else if(failed.length)notice('Sebagian data tidak dapat dimuat: '+failed.join(', ')+'. Periksa tab database dan izin Apps Script.',true);
+ else notice('Data konten berhasil dimuat dari Google Sheets ('+allRows.length+' data).');
+}
+function draw(){
+ if(!$tbody)return;
+ const allowed=GROUPS[activeCategory]||CONTENT_TABS;
+ const q=($('#contentSearch')?.value||'').trim().toLowerCase();
+ const st=($('#contentStatusFilter')?.value||'').toLowerCase();
+ const filtered=allRows.filter(x=>allowed.includes(x.tab)&&(!st||String(statusOf(x.row)).toLowerCase()===st)&&
+  (titleOf(x.tab,x.row)+' '+groupLabel(x.tab)+' '+Object.values(x.row).join(' ')).toLowerCase().includes(q));
+ $tbody.textContent='';
+ if(!filtered.length){
+  const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;
+  td.className='px-6 py-10 text-center text-sm text-text-secondary';
+  td.textContent=allRows.length?'Tidak ada konten yang cocok dengan filter.':'Belum ada data konten.';
+  tr.append(td);$tbody.append(tr);return;
+ }
+ filtered.forEach(({tab,row,columns})=>{
+  const tr=document.createElement('tr');tr.className='hover:bg-surface-elevated transition-colors';
+  const title=document.createElement('td');title.className='px-6 py-4 font-title text-title-md text-on-surface';title.textContent=titleOf(tab,row);
+  const module=document.createElement('td');module.className='px-6 py-4 font-body text-body-md text-text-secondary';module.textContent=groupLabel(tab);
+  const date=document.createElement('td');date.className='px-6 py-4 font-mono text-mono-md text-text-secondary tabular-nums';date.textContent=fmtDate(dateOf(row));
+  const status=document.createElement('td');status.className='px-6 py-4';
+  const badge=document.createElement('span');badge.className='inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-label-sm '+(String(statusOf(row)).toLowerCase()==='terbit'?'bg-success text-on-success':'bg-warning text-on-warning');badge.textContent=statusOf(row);status.append(badge);
+  const actions=document.createElement('td');actions.className='px-6 py-4 text-right';
+  const wrap=document.createElement('div');wrap.className='inline-flex items-center gap-3';
+  const edit=document.createElement('button');edit.type='button';edit.className='font-label text-label-sm text-gold hover:underline';edit.textContent='Ubah';edit.addEventListener('click',()=>openEditor(tab,columns,row));
+  const del=document.createElement('button');del.type='button';del.className='font-label text-label-sm text-on-danger bg-danger px-2.5 py-1 rounded-full hover:opacity-90';del.textContent='Hapus';del.addEventListener('click',()=>deleteRow(tab,row,del));
+  wrap.append(edit,del);actions.append(wrap);tr.append(title,module,date,status,actions);$tbody.append(tr);
+ });
+}
+function el(tag,cls,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(parent)parent.append(n);return n;}
+function labelField(parent,text,name,value,kind='text',required=false){
+ const label=el('label','flex flex-col gap-2',parent);
+ const cap=el('span','font-label text-label-lg text-on-surface',label);cap.textContent=text;
+ let field;
+ if(kind==='textarea'){field=el('textarea','w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none',label);field.rows=4;}
+ else if(kind==='select'){field=el('select','w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface',label);}
+ else{field=el('input','w-full rounded-DEFAULT bg-surface-muted border border-border px-4 py-3 text-body-md text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none',label);field.type=kind;}
+ field.name=name;field.value=value??'';field.required=required;return field;
+}
+function openEditor(tab,columns,row={}){
+ currentEdit={tab,row};selectedFile=null;$editor.hidden=false;$editorBody.textContent='';
+ $('#contentEditorTitle').textContent=row.id?'Ubah Konten — '+tab:'Tambah Konten — '+tab;
+ const form=el('form','grid grid-cols-1 md:grid-cols-2 gap-5',$editorBody);
+ const fields=columns.filter(c=>c!=='id');
+ const titleKey=fields.includes('judul_id')?'judul_id':fields.includes('peran_id')?'peran_id':fields.includes('nomor')?'nomor':fields[0];
+ const summaryKey=['ringkasan_id','uraian_id','isi_id'].find(k=>fields.includes(k));
+ labelField(form,'Judul Konten *',titleKey,row[titleKey]||'', 'text',true);
+ const status=labelField(form,'Status','status',row.status||'Draf','select');
+ ['Draf','Terbit'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;status.append(o);});
+ if(summaryKey)labelField(form,'Ringkasan / Isi Konten',summaryKey,row[summaryKey]||'','textarea');
+ const reserved=new Set(['id',titleKey,summaryKey,'status','gambar','berkas','foto']);
+ fields.filter(k=>!reserved.has(k)).forEach(k=>{
+  const kind=/(uraian|ringkasan|isi|deskripsi|keterangan|pesan)/i.test(k)?'textarea':(/tanggal|mulai|selesai/i.test(k)?'date':'text');
+  labelField(form,k.replace(/_/g,' '),k,row[k]||'',kind,false);
+ });
+ const fileKey=fields.find(k=>['gambar','berkas','foto'].includes(k));
+ if(fileKey){
+  const wrap=el('label','md:col-span-2 flex flex-col gap-2',form);
+  const cap=el('span','font-label text-label-lg text-on-surface',wrap);cap.textContent='Unggah berkas / gambar (PDF, JPG, PNG; maksimal 5 MB)';
+  const input=el('input','w-full rounded-DEFAULT border border-border bg-surface-muted p-3 text-on-surface',wrap);input.type='file';input.accept='.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png';
+  input.addEventListener('change',()=>{selectedFile=input.files?.[0]||null;if(selectedFile&&selectedFile.size>5*1024*1024){notify('Ukuran berkas maksimal 5 MB.',true);input.value='';selectedFile=null;}});
+  if(row[fileKey]){const a=el('a','text-gold underline text-sm',wrap);a.href=row[fileKey];a.target='_blank';a.rel='noopener';a.textContent='Lihat berkas saat ini';}
+  form.dataset.fileKey=fileKey;
+ }
+ const foot=el('div','md:col-span-2 flex flex-wrap justify-end gap-3 pt-3 border-t border-border-subtle',form);
+ const cancel=el('button','rounded-full border border-border bg-surface-muted text-on-surface px-6 py-2.5',foot);cancel.type='button';cancel.textContent='Batal';cancel.addEventListener('click',closeEditor);
+ const save=el('button','rounded-full border border-border bg-surface-muted text-on-surface px-6 py-2.5',foot);save.type='submit';save.textContent='Simpan Draf';
+ const publish=el('button','rounded-full bg-gold text-on-gold px-6 py-2.5',foot);publish.type='button';publish.textContent='Terbitkan Konten';publish.addEventListener('click',()=>{status.value='Terbit';form.requestSubmit();});
+ form.addEventListener('submit',async ev=>{
+  ev.preventDefault();if(busy)return;busy=true;setBusy(save,true,'Menyimpan…');setBusy(publish,true,'Memproses…');
+  try{
+   const values=Object.fromEntries(new FormData(form));
+   values.status=status.value;
+   if(selectedFile){
+    const fileKey=form.dataset.fileKey;
+    const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Berkas gagal dibaca.'));reader.readAsDataURL(selectedFile);});
+    const uploaded=await api('unggah',{tab,mime:selectedFile.type,isi:dataUrl,nama:selectedFile.name});
+    if(!uploaded.ok||!uploaded.url)throw new Error(uploaded.message||'Unggah berkas gagal.');
+    values[fileKey]=uploaded.url;
+   }
+   const result=await api('simpan',{tab,id:row.id||'',row:values});
+   if(!result.ok)throw new Error(result.message||'Penyimpanan konten gagal.');
+   delete CACHE[tab];closeEditor();notify('Konten berhasil disimpan.');await loadAll(true);
+  }catch(e){notify(e.message||'Gagal menyimpan konten.',true);}
+  finally{busy=false;setBusy(save,false);setBusy(publish,false);}
+ });
+ $editor.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeEditor(){$editor.hidden=true;$editorBody.textContent='';currentEdit=null;selectedFile=null;}
+async function deleteRow(tab,row,button){
+ if(!confirm('Hapus konten "'+titleOf(tab,row)+'"? Tindakan ini tidak dapat dibatalkan.'))return;
+ setBusy(button,true,'Menghapus…');
+ try{const r=await api('hapus',{tab,id:row.id});if(!r.ok)throw new Error(r.message||'Hapus gagal.');delete CACHE[tab];notify('Konten berhasil dihapus.');await loadAll(true);}
+ catch(e){notify(e.message||'Gagal menghapus konten.',true);}
+ finally{setBusy(button,false);}
+}
+function exportCsv(){
+ const allowed=GROUPS[activeCategory]||CONTENT_TABS;
+ const rows=allRows.filter(x=>allowed.includes(x.tab));
+ const cols=['tab','id','judul','status','tanggal'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=[cols.join(','),...rows.map(x=>[x.tab,x.row.id,titleOf(x.tab,x.row),statusOf(x.row),dateOf(x.row)].map(q).join(','))].join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='konten-msr.csv';a.click();URL.revokeObjectURL(url);
+}
+function bind(){
+ $('#contentAddButton')?.addEventListener('click',()=>{const tabs=GROUPS[activeCategory]||CONTENT_TABS;const tab=tabs.includes('Portofolio')?'Portofolio':tabs[0];const result=CACHE[tab];if(!result){notify('Skema data belum tersedia. Segarkan daftar dahulu.',true);return;}openEditor(tab,result.kolom||[],{});});
+ const binds=[['filter-all','all'],['filter-portfolio','portfolio'],['filter-articles','articles'],['filter-certificates','certificates'],['filter-activities','activities']];
+ binds.forEach(([id,key])=>$('#'+id)?.addEventListener('click',()=>setCategory(key)));
+ $('#contentSearch')?.addEventListener('input',draw);
+ $('#contentStatusFilter')?.addEventListener('change',draw);
+ $('#contentRefreshButton')?.addEventListener('click',async e=>{setBusy(e.currentTarget,true,'Memuat…');await loadAll(true);setBusy(e.currentTarget,false);});
+ $('#contentCsvButton')?.addEventListener('click',exportCsv);
+ $('#contentPrintButton')?.addEventListener('click',()=>window.print());
+ $('#contentEditorClose')?.addEventListener('click',closeEditor);
+ $('#contentLogout')?.addEventListener('click',async()=>{try{await api('keluar');}catch(e){}sessionStorage.removeItem(TOKEN_KEY);location.replace('admin.html');});
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ bind();setCategory('all');loadAll(false);
+});
+window.toggleEditor=function(show){if(!show)closeEditor();else $('#contentAddButton')?.click();};
+})();
+</script></body></html>
