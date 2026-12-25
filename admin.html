@@ -800,7 +800,14 @@ function routeAdminHash() {
   if (!raw || raw==='dasbor' || raw==='dashboard') { showDashboard(); return; }
   const parts=raw.split('/');
   const route=parts[0].toLowerCase();
-  if (route==='kelola-konten' || route==='konten') showLegacy(parts[1] || 'Portofolio');
+  if (route==='kelola-konten' || route==='konten') {
+    // Halaman khusus Kelola Konten adalah UI utama untuk CRUD, filter,
+    // pencarian, unggah, ekspor, dan publikasi. Arahkan setelah sesi admin
+    // divalidasi oleh DOMContentLoaded -> api('daftar').
+    const target = new URL('kelola-konten.html', window.location.href);
+    window.location.replace(target.href);
+    return;
+  }
   else if (route==='pesan-masuk' || route==='pesanmasuk') showLegacy('PesanMasuk');
   else if (route==='laporan' || route==='statistik') showLegacy('Statistik');
   else if (route==='pengaturan') showLegacy('Pengaturan');

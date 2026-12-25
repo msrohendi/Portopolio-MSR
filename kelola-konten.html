@@ -334,7 +334,7 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
 <a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:bg-surface hover:text-on-surface px-4 py-2.5 font-label text-label-lg transition-colors" href="admin.html#pengaturan/"><i aria-hidden="true" class="w-4 h-4" data-lucide="settings"></i><span>Pengaturan</span></a></nav>
 </div>
 <div class="flex flex-col gap-2 pt-6 border-t border-border-subtle">
-<a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-gold px-4 py-2 font-label text-label-sm transition-colors" href="#beranda">
+<a class="flex items-center gap-3 rounded-DEFAULT text-text-secondary hover:text-gold px-4 py-2 font-label text-label-sm transition-colors" href="index.html">
 <i aria-hidden="true" class="w-4 h-4" data-lucide="external-link"></i>
 <span data-design-text-token="label-sm">Lihat Situs Publik</span>
 </a>
@@ -620,7 +620,7 @@ async function api(action,data={}){
   if(result.message==='SESI'||result.code==='SESI'){
    sessionStorage.removeItem(TOKEN_KEY);
    notify('Sesi administrator berakhir. Silakan login kembali.',true);
-   setTimeout(()=>location.replace('admin.html'),900);
+   setTimeout(()=>location.replace('admin.html#kelola-konten/'),900);
    return {ok:false,message:'SESI'};
   }
   return result;
@@ -652,7 +652,7 @@ function setCategory(key){
  draw();
 }
 async function loadAll(force=false){
- if(!TOKEN){notice('Sesi admin tidak ditemukan. Silakan masuk melalui halaman admin.',true);setTimeout(()=>location.replace('admin.html'),900);return;}
+ if(!TOKEN){notice('Sesi admin tidak ditemukan. Silakan masuk melalui halaman admin.',true);setTimeout(()=>location.replace('admin.html#kelola-konten/'),900);return;}
  if($tbody)$tbody.innerHTML='<tr><td colspan="5" class="px-6 py-8 text-center text-text-secondary">Memuat data konten dari Google Sheets…</td></tr>';
  notice('Menghubungkan ke Google Apps Script…');
  const results=await Promise.all(CONTENT_TABS.map(async tab=>{
