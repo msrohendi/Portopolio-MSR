@@ -330,35 +330,6 @@ html[data-theme="light"] .bg-surface-elevated.border-border {
  #adminDashboard header>div:last-child>div:last-child{margin-left:auto}
 }
 </style>
-
-<style>
-#legacyView [hidden]{display:none!important}
-#legacyView button:focus-visible,#legacyView input:focus-visible,#legacyView select:focus-visible{outline:2px solid #F2C14E;outline-offset:2px}
-@media(max-width:640px){#legacyView main{padding:1rem}#legacyView header h1{font-size:1.65rem;line-height:1.2}}
-@media print{#legacyView header button,#legacyView #contentCategoryTabs,#legacyView #contentSearch,#legacyView #contentStatusFilter,#legacyView #contentRefreshButton,#legacyView #contentCsvButton,#legacyView #contentPrintButton,#legacyView #contentEditor{display:none!important}body{background:#fff!important;color:#111!important}}
-</style>
-<style>
-#legacyView{padding:0!important;background:#08122E!important;color:#fff!important;min-height:100vh}
-#legacyView main{max-width:1600px!important;width:100%!important;margin:0 auto!important;background:transparent!important;border:0!important;border-radius:0!important;padding:1.5rem!important}
-#legacyView button{margin:0!important;cursor:pointer!important}
-#legacyView button:not(.bg-gold):not(.bg-primary){background:transparent!important;color:inherit!important;border:1px solid transparent!important;padding:initial!important;border-radius:initial!important}
-#legacyView button.bg-gold{background:#F2C14E!important;color:#08122E!important;border:1px solid #F2C14E!important;padding:.625rem 1.25rem!important;border-radius:9999px!important}
-#legacyView button.bg-primary{background:#1D4ED8!important;color:#fff!important;border:1px solid #1D4ED8!important;padding:.625rem 1.25rem!important;border-radius:9999px!important}
-#legacyView input,#legacyView select,#legacyView textarea{margin:0!important;max-width:none!important;background:#0B173A!important;color:#fff!important;border:1px solid #2A3F78!important;border-radius:8px!important;padding:.65rem .85rem!important}
-#legacyView label{display:flex!important;margin:0!important;color:inherit!important}
-#legacyView table{border-collapse:collapse!important;width:100%!important}
-#legacyView th,#legacyView td{border:0!important;padding:inherit!important;text-align:left!important}
-#legacyView #contentTableBody td{vertical-align:middle}
-html[data-theme="light"] #legacyView{background:#F8FAFC!important;color:#0F172A!important}
-html[data-theme="light"] #legacyView button:not(.bg-gold):not(.bg-primary){color:#0F172A!important}
-html[data-theme="light"] #legacyView input,html[data-theme="light"] #legacyView select,html[data-theme="light"] #legacyView textarea{background:#F1F5F9!important;color:#0F172A!important;border-color:#CBD5E1!important}
-@media(max-width:640px){#legacyView main{padding:1rem!important}}
-</style>
-<style>
-#legacyView #messageManager button,#legacyView #reportManager button,#legacyView #settingsManager button{cursor:pointer}
-#legacyView #messageManager button:focus-visible,#legacyView #reportManager button:focus-visible,#legacyView #settingsManager button:focus-visible{outline:2px solid #F2C14E;outline-offset:2px}
-@media print{#legacyView #messageFilters,#legacyView #messageSearch,#legacyView #messageRefresh,#legacyView #messageExport,#legacyView #reportLoad,#legacyView #reportCsv,#legacyView #reportPrint,#legacyView #settingsSave,#legacyView #settingsReload{display:none!important}}
-</style>
 </head><body>
 <div id="authView">
   <section class="login-card">
@@ -628,160 +599,15 @@ html[data-theme="light"] #legacyView input,html[data-theme="light"] #legacyView 
     <span id="adminToastMsg" class="font-label text-label-lg text-on-surface">Pengaturan diperbarui.</span>
   </div>
 </div>
-
-<div id="legacyView" hidden class="min-h-screen bg-background text-on-background">
-  <main class="max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
-    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2 text-xs text-text-secondary mb-2">
-          <button type="button" onclick="showDashboard()" class="hover:text-gold">Dasbor</button>
-          <i data-lucide="chevron-right" class="w-3 h-3"></i>
-          <span>Kelola Konten</span>
-        </div>
-        <h1 id="legacyTitle" class="font-headline text-headline-lg text-on-background">Kelola Konten</h1>
-        <p id="legacySubtitle" class="font-label text-label-sm text-text-secondary mt-1">Atur portofolio, artikel, publikasi, sertifikat, dan dokumentasi kegiatan.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 mr-1" data-msr-controls="true">
-          <button type="button" onclick="msrToggleTheme()" data-msr-theme-btn="true" aria-label="Ganti tema" class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-2 text-xs text-on-surface">
-            <i data-lucide="sun" class="w-3.5 h-3.5 text-gold"></i><span data-msr-theme-label="true">Siang</span>
-          </button>
-          <div class="inline-flex items-center rounded-full border border-border bg-surface p-0.5" role="group" aria-label="Pilih Bahasa">
-            <button type="button" onclick="msrSetLang('id')" data-msr-lang-btn="id" class="rounded-full px-2.5 py-1 text-xs bg-gold text-on-gold">ID</button>
-            <button type="button" onclick="msrSetLang('en')" data-msr-lang-btn="en" class="rounded-full px-2.5 py-1 text-xs text-text-secondary">EN</button>
-          </div>
-        </div>
-        <button type="button" onclick="navigateAdmin('dasbor')" class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-sm text-on-surface hover:border-gold">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Kembali ke Dasbor
-        </button>
-        <button id="contentAddButton" type="button" onclick="tambahKontenAktif()" class="inline-flex items-center gap-2 rounded-full bg-gold text-on-gold px-5 py-2.5 font-label text-label-lg hover:opacity-90">
-          <i data-lucide="plus" class="w-4 h-4"></i> Tambah Konten
-        </button>
-      </div>
-    </header>
-
-    <div id="contentManagerNotice" class="hidden rounded-lg border border-border bg-surface px-4 py-3 text-sm text-text-secondary" role="status"></div>
-    <section class="rounded-lg border border-border bg-surface p-3 sm:p-4 shadow-lg">
-      <div class="flex flex-col gap-4">
-        <div id="contentCategoryTabs" class="flex flex-wrap gap-2" aria-label="Filter kategori konten"></div>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border-subtle pt-4">
-          <label class="relative flex-1 max-w-xl">
-            <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary"></i>
-            <input id="contentSearch" type="search" placeholder="Cari judul, modul, atau status..." class="w-full rounded-lg bg-surface-muted border border-border pl-10 pr-4 py-2.5 text-sm text-on-surface placeholder:text-text-secondary/70 focus:border-gold focus:ring-2 focus:ring-gold/20">
-          </label>
-          <div class="flex items-center gap-2">
-            <label for="contentStatusFilter" class="text-xs text-text-secondary whitespace-nowrap">Status</label>
-            <select id="contentStatusFilter" class="rounded-lg bg-surface-muted border border-border px-3 py-2.5 text-sm text-on-surface">
-              <option value="">Semua Status</option><option value="Terbit">Terbit</option><option value="Draf">Draf</option>
-            </select>
-            <button id="contentRefreshButton" type="button" class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-muted px-3 py-2.5 text-sm text-on-surface hover:border-gold">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i><span class="hidden sm:inline">Segarkan</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="rounded-lg border border-border bg-surface overflow-hidden shadow-lg">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 border-b border-border">
-        <div><h2 class="font-title text-title-lg text-on-surface">Daftar Konten</h2><p id="contentCount" class="text-xs text-text-secondary mt-1">Memuat data konten…</p></div>
-        <div class="flex gap-2">
-          <button id="contentCsvButton" type="button" class="rounded-full border border-border px-4 py-2 text-xs text-text-secondary hover:text-on-surface">Unduh CSV</button>
-          <button id="contentPrintButton" type="button" class="rounded-full border border-border px-4 py-2 text-xs text-text-secondary hover:text-on-surface">Cetak / PDF</button>
-        </div>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[760px] text-left border-collapse">
-          <thead><tr class="bg-surface-muted border-b border-border">
-            <th class="px-5 py-3.5 text-xs font-semibold text-text-secondary">Judul Konten</th>
-            <th class="px-5 py-3.5 text-xs font-semibold text-text-secondary">Modul</th>
-            <th class="px-5 py-3.5 text-xs font-semibold text-text-secondary">Diperbarui</th>
-            <th class="px-5 py-3.5 text-xs font-semibold text-text-secondary">Status</th>
-            <th class="px-5 py-3.5 text-xs font-semibold text-text-secondary text-right">Aksi</th>
-          </tr></thead>
-          <tbody id="contentTableBody" class="divide-y divide-border-subtle">
-            <tr><td colspan="5" class="px-5 py-10 text-center text-sm text-text-secondary">Memuat data dari server…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="contentEditor" hidden class="rounded-lg border border-border bg-surface p-5 sm:p-6 shadow-xl">
-      <div class="flex items-start justify-between gap-4 border-b border-border-subtle pb-4 mb-5">
-        <div><h2 id="contentEditorTitle" class="font-title text-title-lg text-on-surface">Formulir Tambah / Ubah Konten</h2><p class="text-xs text-text-secondary mt-1">Lengkapi kolom sesuai struktur data yang tersedia di server.</p></div>
-        <button type="button" onclick="tutupEditorKonten()" aria-label="Tutup formulir" class="rounded-full border border-border bg-surface-muted p-2 text-text-secondary hover:text-on-surface"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div id="contentEditorBody"></div>
-    </section>
-
-    <section id="messageManager" hidden class="flex flex-col gap-5">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-        <div><h2 class="font-title text-title-lg text-on-surface">Pesan Masuk & Kolaborasi</h2><p class="text-sm text-text-secondary mt-1">Kelola permintaan narasumber, pelatihan, audit, dan konsultasi.</p></div>
-        <div class="flex gap-2 flex-wrap"><button id="messageRefresh" class="rounded-full border border-border px-4 py-2 text-sm">Segarkan</button><button id="messageExport" class="rounded-full border border-border px-4 py-2 text-sm">Ekspor CSV</button></div>
-      </div>
-      <div id="messageFilters" class="flex flex-wrap gap-2"></div>
-      <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-        <div class="xl:col-span-2 rounded-lg border border-border bg-surface overflow-hidden">
-          <div class="p-4 border-b border-border"><input id="messageSearch" type="search" placeholder="Cari nama, instansi, kebutuhan…" class="w-full rounded-lg bg-surface-muted border border-border px-4 py-2.5 text-sm"></div>
-          <div id="messageList" class="divide-y divide-border-subtle"><p class="p-6 text-sm text-text-secondary">Memuat pesan…</p></div>
-        </div>
-        <article id="messageDetail" class="xl:col-span-3 rounded-lg border border-border bg-surface p-5 sm:p-6 min-h-72">
-          <div class="h-full min-h-56 flex flex-col items-center justify-center text-center text-text-secondary gap-2"><i data-lucide="mail-open" class="w-9 h-9"></i><p>Pilih pesan untuk melihat detail.</p></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="reportManager" hidden class="flex flex-col gap-5">
-      <div><h2 class="font-title text-title-lg text-on-surface">Laporan & Pengaturan</h2><p class="text-sm text-text-secondary mt-1">Unduh rekap statistik kunjungan, unduhan CV, dan pesan masuk berdasarkan rentang tanggal.</p></div>
-      <section class="rounded-lg border border-border bg-surface p-5 sm:p-6">
-        <div class="flex items-center gap-2 mb-4"><i data-lucide="file-chart-column" class="w-5 h-5 text-gold"></i><h3 class="font-title text-title-lg">Ekspor Laporan Aktivitas</h3></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <label class="flex flex-col gap-2 text-sm">Dari Tanggal<input id="reportFrom" type="date" class="rounded-lg bg-surface-muted border border-border px-3 py-2.5"></label>
-          <label class="flex flex-col gap-2 text-sm">Sampai Tanggal<input id="reportTo" type="date" class="rounded-lg bg-surface-muted border border-border px-3 py-2.5"></label>
-          <label class="flex flex-col gap-2 text-sm">Jenis Data<select id="reportType" class="rounded-lg bg-surface-muted border border-border px-3 py-2.5"><option value="Semua">Semua Ringkasan</option><option value="Pesan Masuk">Pesan Masuk</option><option value="Statistik Kunjungan & CV">Statistik Kunjungan & CV</option></select></label>
-        </div>
-        <div class="flex flex-wrap gap-2 mt-5"><button id="reportLoad" class="rounded-full bg-gold text-on-gold px-5 py-2.5 text-sm font-semibold">Tampilkan Laporan</button><button id="reportCsv" class="rounded-full border border-border px-5 py-2.5 text-sm">Ekspor Excel / CSV</button><button id="reportPrint" class="rounded-full border border-border px-5 py-2.5 text-sm">Ekspor PDF / Cetak</button></div>
-        <div id="reportSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5"></div>
-        <div id="reportResults" class="mt-5 overflow-x-auto text-sm text-text-secondary">Pilih rentang tanggal lalu tampilkan laporan.</div>
-      </section>
-      <section class="rounded-lg border border-border bg-surface p-5">
-        <h3 class="font-title text-title-lg">Pengaturan Profil & Identitas Publik</h3>
-        <p class="text-xs text-text-secondary mt-1">Kelola profil melalui menu Pengaturan agar seluruh konfigurasi tersimpan pada sumber yang sama.</p>
-        <button type="button" onclick="navigateAdmin('Pengaturan')" class="mt-4 rounded-full border border-border px-4 py-2 text-sm">Buka Pengaturan Profil</button>
-      </section>
-    </section>
-
-    <section id="settingsManager" hidden class="flex flex-col gap-5">
-      <div><h2 class="font-title text-title-lg text-on-surface">Pengaturan Sistem & Akun</h2><p class="text-sm text-text-secondary mt-1">Kelola identitas situs, preferensi notifikasi, integrasi, dan keamanan akun administrator.</p></div>
-      <div id="settingsNotice" class="hidden rounded-lg border border-border bg-surface-muted px-4 py-3 text-sm" role="status"></div>
-      <form id="settingsForm" class="flex flex-col gap-5">
-        <section class="rounded-lg border border-border bg-surface p-5 sm:p-6">
-          <h3 class="font-title text-title-lg mb-1">Identitas Situs & Rujukan Bisnis</h3><p class="text-xs text-text-secondary mb-4">Informasi profil publik yang disimpan pada tab Pengaturan.</p>
-          <div id="settingsIdentity" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </section>
-        <section class="rounded-lg border border-border bg-surface p-5 sm:p-6">
-          <h3 class="font-title text-title-lg mb-1">Preferensi Tampilan & Notifikasi</h3><p class="text-xs text-text-secondary mb-4">Pengaturan aktif/nonaktif situs dan fitur publik.</p>
-          <div id="settingsPreferences" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </section>
-        <section class="rounded-lg border border-border bg-surface p-5 sm:p-6">
-          <h3 class="font-title text-title-lg mb-1">Koneksi API WhatsApp & Telegram</h3><p class="text-xs text-text-secondary mb-4">Rahasia API tidak ditampilkan. Isi hanya jika ingin mengganti token yang tersimpan.</p>
-          <div id="settingsMessaging" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          <div class="mt-4 flex flex-wrap gap-2"><button type="button" id="testNotification" class="rounded-full border border-border px-4 py-2 text-sm">Uji Notifikasi</button></div>
-        </section>
-        <section class="rounded-lg border border-border bg-surface p-5 sm:p-6">
-          <h3 class="font-title text-title-lg mb-1">Koneksi Spreadsheet & Database</h3><p class="text-xs text-text-secondary mb-4">Konfigurasi hanya untuk properti yang memang disediakan backend.</p>
-          <div id="settingsStorage" class="text-sm text-text-secondary">Database aplikasi menggunakan konfigurasi Script Properties pada proyek Google Apps Script. Pengubahan SPREADSHEET_ID dan FOLDER_ID dilakukan melalui Project Settings, bukan dari panel ini.</div>
-        </section>
-        <div class="flex flex-wrap justify-end gap-2"><button type="button" id="settingsReload" class="rounded-full border border-border px-5 py-2.5 text-sm">Muat Ulang</button><button type="submit" id="settingsSave" class="rounded-full bg-gold text-on-gold px-5 py-2.5 text-sm font-semibold">Simpan Perubahan</button></div>
-      </form>
-    </section>
-
-    <nav id="menu" hidden aria-hidden="true"></nav>
-    <p id="info" role="status" class="text-xs text-text-secondary"></p>
-    <div id="isi" hidden></div>
+<div id="legacyView" hidden>
+  <main>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h1 style="margin:0">Kelola Data Admin</h1>
+      <button type="button" onclick="showDashboard()">Kembali ke Dasbor</button>
+    </div>
+    <nav id="menu"></nav><p id="info" role="status"></p><div id="isi"></div>
   </main>
 </div>
-
 
 <script src="config.js"></script>
 <script>
@@ -974,7 +800,7 @@ function routeAdminHash() {
   if (!raw || raw==='dasbor' || raw==='dashboard') { showDashboard(); return; }
   const parts=raw.split('/');
   const route=parts[0].toLowerCase();
-  if (route==='kelola-konten' || route==='konten') showLegacy('KelolaKonten');
+  if (route==='kelola-konten' || route==='konten') showLegacy(parts[1] || 'Portofolio');
   else if (route==='pesan-masuk' || route==='pesanmasuk') showLegacy('PesanMasuk');
   else if (route==='laporan' || route==='statistik') showLegacy('Statistik');
   else if (route==='pengaturan') showLegacy('Pengaturan');
@@ -991,43 +817,23 @@ function navigateAdmin(route) {
     'kelola-konten':'kelola-konten/',
     'pesan-masuk':'pesan-masuk/',
     'Statistik':'laporan/',
-    'Laporan':'laporan/',
     'Pengaturan':'pengaturan/'
   };
   const hash=hashMap[value] || `${value.toLowerCase()}/`;
   if (location.hash === '#'+hash) routeAdminHash();
   else location.hash=hash;
 }
-
-function showLegacy(tab='KelolaKonten') {
+function showLegacy(tab='Portofolio') {
   if ($('#appView')) $('#appView').hidden=true;
   if ($('#legacyView')) $('#legacyView').hidden=false;
-  ['contentCategoryTabs','contentSearch','contentStatusFilter','contentRefreshButton'].forEach(()=>{});
-  const content=['KelolaKonten',...CONTENT_TABS].includes(tab);
-  const message=tab==='PesanMasuk';
-  const report=tab==='Statistik'||tab==='Laporan';
-  const settings=tab==='Pengaturan';
-  ['contentManagerNotice','contentCategoryTabs','contentSearch','contentStatusFilter','contentRefreshButton','contentTableBody','contentCount','contentCsvButton','contentPrintButton'].forEach(id=>{const n=$('#'+id);if(n){const section=n.closest('section');if(section&&id==='contentCategoryTabs')section.hidden=!content;}});
-  const editor=$('#contentEditor');if(editor)editor.hidden=true;
-  const contentSection=$('#contentCategoryTabs')?.closest('section');
-  if(contentSection)contentSection.hidden=!content;
-  const listSection=$('#contentTableBody')?.closest('section');
-  if(listSection)listSection.hidden=!content;
-  ['messageManager','reportManager','settingsManager'].forEach(id=>{const n=$('#'+id);if(n)n.hidden=true;});
-  const target=message?'messageManager':report?'reportManager':settings?'settingsManager':null;
-  if(target)$('#'+target).hidden=false;
-  const title=$('#legacyTitle');
-  if(title)title.textContent=message?'Pesan Masuk':report?'Laporan & Pengaturan':settings?'Pengaturan Sistem & Akun':'Kelola Konten';
-  const subtitle=$('#legacySubtitle');
-  if(subtitle)subtitle.textContent=message?'Kelola permintaan narasumber, pelatihan, audit, dan konsultasi.':report?'Unduh rekap statistik dan pesan masuk berdasarkan periode.':settings?'Kelola identitas situs, notifikasi, integrasi, dan keamanan akun.':'Atur portofolio, artikel, publikasi, sertifikat, dan dokumentasi kegiatan.';
-  activeTab=content?'KelolaKonten':message?'PesanMasuk':report?'Laporan':settings?'Pengaturan':tab;
-  if(content)buka('KelolaKonten');
-  else if(message)renderMessageManager(true);
-  else if(report)bindReportControls();
-  else if(settings)renderSettingsManager();
-  if(window.lucide)lucide.createIcons();
+  const menu=$('#menu');
+  if (menu) {
+    menu.textContent='';
+    NAV_ITEMS.forEach(item=>makeButton(item,()=>buka(item),menu));
+    makeButton('Keluar',logoutAdmin,menu);
+  }
+  buka(tab);
 }
-
 async function logoutAdmin() {
   const token=S.getItem('token');
   if (token) await api('keluar');
@@ -1156,143 +962,99 @@ function renderLatestMessages(body,rows) {
  });
 }
 
-
-let contentManagerRows=[];
-let contentManagerTab='Semua';
-let contentManagerLoaded=false;
-const CONTENT_CATEGORY_MAP=[
-  {label:'Semua Konten',tab:'Semua',tabs:CONTENT_TABS},
-  {label:'Portofolio & Inovasi',tab:'Portofolio',tabs:['Portofolio','Pengalaman','Dokumen']},
-  {label:'Artikel & Publikasi',tab:'Artikel',tabs:['Artikel','Publikasi']},
-  {label:'Sertifikat',tab:'Sertifikat',tabs:['Sertifikat']},
-  {label:'Kegiatan',tab:'Kegiatan',tabs:['Kegiatan']}
-];
-function tambahKontenAktif(){
-  const tab=contentManagerTab==='Semua'?'Portofolio':contentManagerTab;
-  const result=cache[tab]||cache.Portofolio||{kolom:['judul','kategori','ringkasan','status'],baris:[]};
-  ubah(tab,result.kolom||['judul','kategori','ringkasan','status'],{status:'Draf'});
-}
-function tutupEditorKonten(){const editor=$('#contentEditor');if(editor)editor.hidden=true;}
-function setContentNotice(message,error=false){
-  const node=$('#contentManagerNotice');if(!node)return;
-  node.textContent=message||'';node.classList.toggle('hidden',!message);
-  node.classList.toggle('text-danger',!!error);
-}
 async function buka(tab) {
   activeTab=tab;
-  if(tab==='KelolaKonten'){await renderContentManager(false);return;}
-  if(tab==='PesanMasuk'){await renderMessageManager(false);return;}
-  if(tab==='Pengaturan'){await renderSettingsManager();return;}
-  if(tab==='Laporan'||tab==='Statistik'){bindReportControls();return;}
-  if(tab==='Ringkasan'){await loadDashboardMetrics();return;}
+  const container=$('#isi');
+  if (container) container.textContent='';
+  setText('#info','');
+  if (tab==='Pengaturan') { await atur(); return; }
+  if (tab==='Ringkasan') { await loadDashboardMetrics(); return; }
   const data=await ambil(tab);
-  if(activeTab!==tab)return;
-  if(!data){setText('#info','Data tidak dapat dimuat. Periksa koneksi atau hak akses API.');return;}
+  if (activeTab!==tab) return;
+  if (!data) { setText('#info','Data tidak dapat dimuat. Periksa koneksi atau hak akses API.'); return; }
   tabel(tab,data);
 }
-async function renderContentManager(force=false){
-  bindContentManagerControls();
-  const body=$('#contentTableBody');
-  if(body)body.innerHTML='<tr><td colspan="5" class="px-5 py-10 text-center text-sm text-text-secondary">Memuat data konten dari server…</td></tr>';
-  const tabs=CONTENT_TABS;
-  const results=await Promise.all(tabs.map(tab=>ambil(tab,force)));
-  if(activeTab!=='KelolaKonten')return;
-  contentManagerRows=[];
-  results.forEach((result,index)=>{
-    if(!result)return;
-    const tab=tabs[index];
-    rowsOf(result).forEach(row=>contentManagerRows.push({tab,row,columns:result.kolom||Object.keys(row)}));
-  });
-  buildContentCategoryTabs();
-  drawContentManager();
-  const available=results.some(Boolean);
-  setContentNotice(available?'':'Data konten tidak dapat dimuat. Periksa koneksi Google Apps Script dan hak akses administrator.',!available);
-  if(window.lucide)lucide.createIcons();
-}
 function tabel(tab,data) {
- const wrapper=$('#isi');if(!wrapper)return;wrapper.textContent='';
- makeElement('h2',tab);
- const search=makeElement('input');search.type='search';search.placeholder='Cari data…';search.setAttribute('aria-label','Cari data');search.style.cssText='max-width:360px;width:100%;padding:9px;margin:8px 8px 8px 0';
- if(tab!=='PesanMasuk'&&tab!=='Statistik')makeButton('+ Tambah',()=>ubah(tab,data.kolom,{status:'Draf'}));
- makeButton('Unduh CSV (Excel)',()=>csv(tab,data));makeButton('Cetak / PDF',()=>window.print());
- makeButton('Segarkan',async()=>{const refreshed=await ambil(tab,true);if(refreshed)tabel(tab,refreshed);});
- const box=makeElement('div');box.className='overflow-x-auto rounded-lg border border-border bg-surface';
- const table=makeElement('table',undefined,box);table.className='w-full text-left border-collapse';
- const columns=Array.isArray(data.kolom)?data.kolom:[],visible=columns.filter(c=>String(c).toLowerCase()!=='id');
- const draw=()=>{
-  table.textContent='';
-  const head=makeElement('tr',undefined,table);head.className='bg-surface-muted';
-  visible.forEach(c=>{const th=makeElement('th',c,head);th.className='px-4 py-3 text-xs text-text-secondary';});
-  const th=makeElement('th','Aksi',head);th.className='px-4 py-3 text-xs text-text-secondary';
-  const filtered=rowsOf(data).filter(row=>Object.values(row).join(' ').toLowerCase().includes(search.value.toLowerCase()));
-  filtered.forEach(row=>{
-   const tr=makeElement('tr',undefined,table);tr.className='border-t border-border-subtle hover:bg-surface-elevated';
-   visible.forEach(c=>{const td=makeElement('td',row[c]??'',tr);td.className='px-4 py-3 text-sm text-text-secondary';});
-   const actions=makeElement('td',undefined,tr);actions.className='px-4 py-3 whitespace-nowrap';
-   if(tab!=='Statistik'){const e=makeButton('Ubah',()=>ubah(tab,columns,row),actions);e.className='text-gold text-xs mr-3';makeButton('Hapus',async()=>{if(!confirm('Hapus data ini?'))return;const r=await api('hapus',{tab,id:row.id});if(r.ok){delete cache[tab];const fresh=await ambil(tab,true);if(fresh)tabel(tab,fresh);}else showAdminToast(r.message||'Gagal menghapus.',true);},actions);}
-  });
-  if(!filtered.length){const tr=makeElement('tr',undefined,table),td=makeElement('td','Tidak ada data yang cocok.',tr);td.colSpan=visible.length+1;td.className='px-4 py-8 text-center text-text-secondary';}
- };
- search.addEventListener('input',draw);draw();
- wrapper.appendChild(box);
+  const wrapper=$('#isi');
+  if (!wrapper) return;
+  wrapper.textContent='';
+  makeElement('h2',tab);
+  const search=makeElement('input');
+  search.type='search';search.placeholder='Cari data…';search.setAttribute('aria-label','Cari data');
+  search.style.cssText='max-width:360px;width:100%;padding:9px;margin:8px 8px 8px 0';
+  if (tab!=='PesanMasuk' && tab!=='Statistik') makeButton('+ Tambah',()=>ubah(tab,data.kolom,{status:'Draf'}));
+  makeButton('Unduh CSV (Excel)',()=>csv(tab,data));
+  makeButton('Cetak / PDF',()=>window.print());
+  makeButton('Segarkan',async()=>{const refreshed=await ambil(tab,true);if(refreshed)tabel(tab,refreshed);});
+  const box=makeElement('div');box.className='geser';
+  const table=makeElement('table',undefined,box);
+  const columns=Array.isArray(data.kolom)?data.kolom:[];
+  const visibleColumns=columns.filter(column=>String(column).toLowerCase()!=='id');
+  const draw=()=>{
+    table.textContent='';
+    const head=makeElement('tr',undefined,table);
+    visibleColumns.forEach(column=>makeElement('th',column,head));
+    const actionHead=makeElement('th','Aksi',head);
+    const filtered=rowsOf(data).filter(row=>Object.values(row).join(' ').toLowerCase().includes(search.value.toLowerCase()));
+    filtered.forEach(row=>{
+      const tr=makeElement('tr',undefined,table);
+      visibleColumns.forEach(column=>makeElement('td',row[column]??'',tr));
+      const actions=makeElement('td',undefined,tr);
+      if (tab==='Statistik') return;
+      makeButton('Ubah',()=>ubah(tab,columns,row),actions);
+      makeButton('Hapus',async()=>{
+        if (!confirm('Hapus data ini? Tindakan ini tidak dapat dibatalkan.')) return;
+        const result=await api('hapus',{tab,id:row.id});
+        if (result.ok) { delete cache[tab]; const refreshed=await ambil(tab,true); if(refreshed)tabel(tab,refreshed); }
+        else showAdminToast(result.message||'Data gagal dihapus.',true);
+      },actions);
+    });
+    if (!filtered.length) {
+      const tr=makeElement('tr',undefined,table);
+      const td=makeElement('td','Tidak ada data yang cocok.',tr);
+      td.colSpan=visibleColumns.length+1;
+    }
+  };
+  search.addEventListener('input',draw);
+  draw();
 }
 function ubah(tab,columns,row={}) {
- const editor=$('#contentEditor'),wrapper=$('#contentEditorBody');
- if(!editor||!wrapper){return;}
- editor.hidden=false;wrapper.textContent='';
- const title=$('#contentEditorTitle');if(title)title.textContent=row.id?'Ubah '+tab:'Tambah '+tab;
- const form=document.createElement('form');form.className='grid grid-cols-1 md:grid-cols-2 gap-5';
- (columns||[]).filter(c=>String(c).toLowerCase()!=='id').forEach(column=>{
-  const label=makeElement('label',undefined,form);label.className='flex flex-col gap-2';
-  const caption=makeElement('span',column,label);caption.className='text-sm font-semibold text-on-surface';
-  const value=row[column]??'';
-  let field;
-  if(/status/i.test(column)){field=document.createElement('select');['Draf','Terbit'].forEach(v=>{const o=makeElement('option',v,field);o.value=v;});field.value=value||'Draf';}
-  else if(/uraian|ringkasan|pesan|isi|deskripsi|keterangan/i.test(column)){field=document.createElement('textarea');field.rows=4;field.value=String(value);}
-  else {field=document.createElement('input');field.type=/tanggal|date/i.test(column)?'date':'text';field.value=String(value);}
-  field.name=column;field.className='w-full rounded-lg bg-surface-muted border border-border px-4 py-3 text-sm text-on-surface focus:border-gold focus:ring-2 focus:ring-gold/20';
-  field.required=/nama|judul|status/i.test(column);label.appendChild(field);
- });
-
- const fileKey=(columns||[]).find(c=>['berkas','gambar','foto'].includes(String(c).toLowerCase()));
- let selectedFile=null;
- if(fileKey){
-  const uploadWrap=makeElement('div',undefined,form);uploadWrap.className='md:col-span-2 flex flex-col gap-2';
-  const uploadTitle=makeElement('span','Unggah Berkas / Gambar Sampul (PDF, JPG, PNG)',uploadWrap);uploadTitle.className='text-sm font-semibold text-on-surface';
-  const drop=makeElement('label',undefined,uploadWrap);drop.className='rounded-lg border-2 border-dashed border-border bg-surface-muted p-5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer';
-  const uploadIcon=makeElement('i',undefined,drop);uploadIcon.setAttribute('data-lucide','upload-cloud');uploadIcon.className='w-8 h-8 text-gold';
-  const uploadText=makeElement('span','Tarik berkas ke sini atau pilih dari perangkat',drop);uploadText.className='text-sm text-on-surface';
-  const uploadHint=makeElement('span','Maksimal 5 MB. PDF, JPG, atau PNG. Hindari dokumen rahasia penugasan.',drop);uploadHint.className='text-xs text-text-secondary';
-  const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png';fileInput.className='w-full text-xs';
-  fileInput.addEventListener('change',()=>{selectedFile=fileInput.files&&fileInput.files[0]||null;uploadText.textContent=selectedFile?selectedFile.name:'Tarik berkas ke sini atau pilih dari perangkat';if(selectedFile&&selectedFile.size>5*1024*1024){showAdminToast('Ukuran berkas maksimal 5 MB.',true);fileInput.value='';selectedFile=null;uploadText.textContent='Tarik berkas ke sini atau pilih dari perangkat';}});
-  drop.appendChild(fileInput);
-  if(row[fileKey]){const current=makeElement('a','Lihat berkas saat ini',uploadWrap);current.href=String(row[fileKey]);current.target='_blank';current.rel='noopener noreferrer';current.className='text-xs text-gold underline';}
- }
-
- const footer=makeElement('div',undefined,form);footer.className='md:col-span-2 flex flex-wrap justify-end gap-3 pt-3 border-t border-border-subtle';
- const cancel=makeButton('Batal',tutupEditorKonten,footer);cancel.className='rounded-full border border-border px-5 py-2.5 text-sm text-text-secondary';
- const save=makeElement('button','Simpan Draf',footer);save.type='submit';save.className='rounded-full bg-gold text-on-gold px-5 py-2.5 text-sm font-semibold';
- const publish=makeButton('Terbitkan Konten',()=>{const statusField=form.querySelector('[name="status"],[name="Status"]');if(statusField)statusField.value='Terbit';form.requestSubmit();},footer);publish.className='rounded-full bg-primary text-on-primary px-5 py-2.5 text-sm font-semibold';
- form.addEventListener('submit',async event=>{
-  event.preventDefault();setBusy(save,true,'Menyimpan…');
-  const values=Object.fromEntries(new FormData(form));
-  if(selectedFile){
-   try{
-    const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Berkas gagal dibaca.'));reader.readAsDataURL(selectedFile);});
-    const uploaded=await api('unggah',{tab,mime:selectedFile.type,isi:dataUrl,nama:selectedFile.name});
-    if(!uploaded.ok)throw new Error(uploaded.message||'Unggah berkas gagal.');
-    values[fileKey]=uploaded.url;
-   }catch(uploadError){setBusy(save,false);showAdminToast(uploadError.message||'Unggah berkas gagal.',true);return;}
-  }
-  const result=await api('simpan',{tab,id:row.id||row.ID||'',row:values});
-  setBusy(save,false);
-  if(result.ok){delete cache[tab];tutupEditorKonten();await renderContentManager(true);showAdminToast('Konten berhasil disimpan.');}
-  else showAdminToast(result.message||'Konten gagal disimpan.',true);
- });
- wrapper.appendChild(form);editor.scrollIntoView({behavior:'smooth',block:'start'});
- if(window.lucide)lucide.createIcons();
+  const wrapper=$('#isi');wrapper.textContent='';
+  makeElement('h2',row.id?'Ubah '+tab:'Tambah '+tab);
+  const note=makeElement('p','Periksa kembali data sebelum menyimpan.');
+  note.style.margin='8px 0';
+  const form=document.createElement('form');
+  form.style.cssText='display:grid;gap:10px;max-width:760px';
+  (columns||[]).filter(column=>String(column).toLowerCase()!=='id').forEach(column=>{
+    const label=makeElement('label',column,form);
+    label.style.cssText='display:grid;gap:5px';
+    const value=row[column]??'';
+    const multiline=/uraian|ringkasan|pesan|isi|deskripsi|keterangan/i.test(column);
+    const field=document.createElement(multiline?'textarea':'input');
+    field.name=column;field.value=String(value);
+    if (multiline) field.rows=4;
+    else field.type=/tanggal|date/i.test(column)?'date':'text';
+    field.required=/nama|judul|status/i.test(column);
+    field.style.cssText='width:100%;padding:9px;border:1px solid #456;border-radius:7px;background:#08122E;color:white';
+    label.appendChild(field);
+  });
+  const save=makeElement('button','Simpan Perubahan',form);
+  save.type='submit';
+  const cancel=makeButton('Batal',()=>buka(tab),form);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();setBusy(save,true,'Menyimpan…');
+    const values=Object.fromEntries(new FormData(form));
+    const result=await api('simpan',{tab,id:row.id||'',row:values});
+    setBusy(save,false);
+    if (result.ok) {
+      delete cache[tab];
+      const refreshed=await ambil(tab,true);
+      if (refreshed) tabel(tab,refreshed);
+      showAdminToast('Data berhasil disimpan.');
+    } else showAdminToast(result.message||'Data gagal disimpan.',true);
+  });
+  wrapper.appendChild(form);
 }
-
 function csv(tab,data) {
   const columns=Array.isArray(data.kolom)?data.kolom:[];
   const quote=value=>'"'+String(value??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
@@ -1302,159 +1064,6 @@ function csv(tab,data) {
   const anchor=document.createElement('a');anchor.href=url;anchor.download=`${tab}.csv`;
   document.body.appendChild(anchor);anchor.click();anchor.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-const MSR_SETTING_LABELS={
- nama_merek:'Nama Merek / Situs',nama_pemilik:'Nama Pemilik',tagline:'Tagline Hero',
- tautan_bisnis:'Tautan Situs Bisnis',email:'Email Resmi',whatsapp:'Nomor WhatsApp Resmi',cv_url:'Tautan CV',
- instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',linkedin:'LinkedIn',threads:'Threads',telegram:'Tautan Telegram',
- situs_aktif:'Situs Publik Aktif',tampil_bisnis:'Tampilkan Panel Rujukan Bisnis',
- notif_email:'Notifikasi Email Pesan Baru',notif_wa:'Notifikasi WhatsApp Pesan Baru',
- FONNTE_TOKEN:'Fonnte API Token',ADMIN_WA:'Nomor WhatsApp Admin',TG_TOKEN:'Telegram Bot Token',TG_CHAT:'Telegram Chat ID'
-};
-const MSR_SETTING_GROUPS={
- identity:['nama_merek','nama_pemilik','tagline','email','whatsapp','tautan_bisnis','cv_url','instagram','facebook','tiktok','linkedin','threads','telegram'],
- preferences:['situs_aktif','tampil_bisnis','notif_email','notif_wa'],
- messaging:['FONNTE_TOKEN','ADMIN_WA','TG_TOKEN','TG_CHAT'],
- storage:[]
-};
-let currentSettings={};
-let messageRows=[],messageFilter='Semua',selectedMessageId='';
-let reportData=null;
-function settingLabel(key){return MSR_SETTING_LABELS[key]||key.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());}
-function settingsField(parent,key,value,secret=false){
- const label=makeElement('label',undefined,parent);label.className='flex flex-col gap-2 text-sm';
- const title=makeElement('span',settingLabel(key),label);title.className='font-semibold text-on-surface';
- let input;
- if(['situs_aktif','tampil_bisnis','share_sosmed','notif_email'].includes(key)){
-  input=document.createElement('select');
-  ['Ya','Tidak'].forEach(v=>{const o=makeElement('option',v,input);o.value=v;});
-  input.value=value==='Tidak'?'Tidak':'Ya';
- }else{
-  input=document.createElement('input');input.type=secret?'password':(/email/i.test(key)?'email':(/url|tautan|host/i.test(key)?'url':'text'));
-  input.value=secret?'':(value||'');input.placeholder=secret?(currentSettings.ada?.[key]?'Tersimpan — isi untuk mengganti':'Belum diisi'):'Masukkan '+settingLabel(key).toLowerCase();
-  input.autocomplete=secret?'new-password':'off';
- }
- input.name=secret?'secret_'+key:key;
- input.className='w-full rounded-lg bg-surface-muted border border-border px-4 py-3 text-sm text-on-surface';
- label.appendChild(input);return input;
-}
-async function renderSettingsManager(){
- const result=await api('pengaturan');
- if(!result.ok||activeTab!=='Pengaturan')return;
- currentSettings=result;
- const umum=result.umum||{},ada=result.ada||{};
- const groupIds={identity:'settingsIdentity',preferences:'settingsPreferences',messaging:'settingsMessaging',storage:'settingsStorage'};
- Object.entries(groupIds).forEach(([group,id])=>{
-  const box=$('#'+id);if(!box)return;box.textContent='';
-  (MSR_SETTING_GROUPS[group]||[]).forEach(key=>{
-   const secret=group==='messaging';
-   if(secret&&!Object.prototype.hasOwnProperty.call(ada,key))return;
-   if(!secret&&!Object.prototype.hasOwnProperty.call(umum,key))return;
-   settingsField(box,key,secret?'':umum[key],secret);
-  });
- });
- const form=$('#settingsForm');
- if(form&&!form.dataset.bound){form.dataset.bound='1';form.addEventListener('submit',async e=>{
-  e.preventDefault();const button=$('#settingsSave');setBusy(button,true,'Menyimpan…');
-  const values=Object.fromEntries(new FormData(form)),general={},secrets={};
-  Object.entries(values).forEach(([key,value])=>{if(key.startsWith('secret_')){if(value)secrets[key.slice(7)]=value;}else general[key]=value;});
-  const saved=await api('simpanPengaturan',{umum:general,rahasia:secrets});setBusy(button,false);
-  const notice=$('#settingsNotice');if(notice){notice.textContent=saved.ok?'Pengaturan berhasil disimpan.':(saved.message||'Gagal menyimpan pengaturan.');notice.classList.remove('hidden');}
-  if(saved.ok){showAdminToast('Pengaturan berhasil disimpan.');await renderSettingsManager();}
-  else showAdminToast(saved.message||'Gagal menyimpan pengaturan.',true);
- });}
- const reload=$('#settingsReload');if(reload&&!reload.dataset.bound){reload.dataset.bound='1';reload.addEventListener('click',()=>renderSettingsManager());}
- const test=$('#testNotification');if(test&&!test.dataset.bound){test.dataset.bound='1';test.addEventListener('click',async()=>{setBusy(test,true,'Menguji…');const r=await api('tes');setBusy(test,false);showAdminToast(r.message|| (r.ok?'Tes notifikasi selesai.':'Tes notifikasi gagal.'),!r.ok);});}
- if(window.lucide)lucide.createIcons();
-}
-function formatMessageDate(row){
- const value=row.waktu||row.tanggal||row.Tanggal||'';
- if(!value)return 'Tanggal tidak tersedia';
- const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
-}
-function renderMessageManager(force=false){
- bindMessageControls();
- return ambil('PesanMasuk',force).then(data=>{
-  if(activeTab!=='PesanMasuk')return;
-  messageRows=rowsOf(data||{});
-  drawMessageList();
-  if(!messageRows.length){const detail=$('#messageDetail');if(detail)detail.textContent='Belum ada pesan masuk.';}
- });
-}
-function bindMessageControls(){
- const refresh=$('#messageRefresh');if(refresh&&!refresh.dataset.bound){refresh.dataset.bound='1';refresh.addEventListener('click',()=>renderMessageManager(true));}
- const search=$('#messageSearch');if(search&&!search.dataset.bound){search.dataset.bound='1';search.addEventListener('input',drawMessageList);}
- const filters=$('#messageFilters');if(filters&&!filters.dataset.bound){filters.dataset.bound='1';filters.dataset.bound='1';['Semua','Baru','Ditindaklanjuti','Selesai'].forEach(status=>{const b=makeElement('button',status,filters);b.type='button';b.className='rounded-full border border-border px-4 py-2 text-xs';b.addEventListener('click',()=>{messageFilter=status;drawMessageList();});});filters.dataset.bound='1';}
- const exp=$('#messageExport');if(exp&&!exp.dataset.bound){exp.dataset.bound='1';exp.addEventListener('click',()=>exportRowsCsv('pesan-masuk.csv',messageRows));}
-}
-function drawMessageList(){
- const box=$('#messageList');if(!box)return;box.textContent='';
- const q=normalized($('#messageSearch')?.value||'');
- const rows=messageRows.filter(row=>(messageFilter==='Semua'||normalized(row.status)===normalized(messageFilter))&&normalized([row.nama,row.instansi,row.kebutuhan,row.email].join(' ')).includes(q));
- if(!rows.length){box.textContent='Tidak ada pesan untuk filter ini.';return;}
- rows.forEach(row=>{
-  const id=String(row.id||row.ID||'');const item=makeElement('button',undefined,box);item.type='button';item.className='w-full text-left p-4 hover:bg-surface-elevated transition-colors '+(selectedMessageId===id?'bg-surface-elevated':'');
-  const top=makeElement('div',undefined,item);top.className='flex justify-between gap-2';
-  const name=makeElement('strong',row.nama||'Pengirim',top);name.className='text-sm text-on-surface';
-  const status=makeElement('span',row.status||'Baru',top);status.className='text-[11px] rounded-full px-2 py-1 bg-surface-muted text-gold';
-  const inst=makeElement('div',row.instansi||'Instansi tidak dicantumkan',item);inst.className='text-xs text-text-secondary mt-1';
-  const need=makeElement('div',row.kebutuhan||'Kebutuhan tidak dicantumkan',item);need.className='text-sm text-on-surface mt-2';
-  const date=makeElement('div',formatMessageDate(row),item);date.className='text-[11px] text-text-secondary mt-2';
-  item.addEventListener('click',()=>showMessageDetail(row));
- });
-}
-function showMessageDetail(row){
- selectedMessageId=String(row.id||row.ID||'');
- const box=$('#messageDetail');if(!box)return;box.textContent='';
- const head=makeElement('div',undefined,box);head.className='flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-border pb-4';
- const person=makeElement('div',undefined,head);makeElement('h3',row.nama||'Pengirim',person).className='font-title text-title-lg text-on-surface';makeElement('p',row.instansi||'Instansi tidak dicantumkan',person).className='text-sm text-text-secondary mt-1';
- makeElement('p',formatMessageDate(row),person).className='text-xs text-text-secondary mt-2';
- const status=makeElement('span',row.status||'Baru',head);status.className='rounded-full bg-surface-muted text-gold px-3 py-1 text-xs self-start';
- const fields=makeElement('div',undefined,box);fields.className='grid grid-cols-1 sm:grid-cols-2 gap-3 py-4';
- [['Email',row.email],['WhatsApp',row.whatsapp],['Kebutuhan',row.kebutuhan]].forEach(([label,value])=>{const item=makeElement('div',undefined,fields);makeElement('div',label,item).className='text-xs text-text-secondary';makeElement('div',value||'—',item).className='text-sm text-on-surface mt-1 break-all';});
- makeElement('h4','Isi Pesan',box).className='text-sm font-semibold text-on-surface mt-2';
- const message=makeElement('p',row.pesan||'Tidak ada isi pesan.',box);message.className='text-sm text-text-secondary whitespace-pre-wrap bg-surface-muted rounded-lg p-4 mt-2';
- const actions=makeElement('div',undefined,box);actions.className='flex flex-wrap items-end gap-3 border-t border-border pt-4 mt-5';
- const label=makeElement('label','Ubah Status Tindak Lanjut',actions);label.className='flex flex-col gap-2 text-xs text-text-secondary';
- const select=document.createElement('select');select.className='rounded-lg bg-surface-muted border border-border px-3 py-2 text-sm text-on-surface';['Baru','Ditindaklanjuti','Selesai'].forEach(v=>{const o=makeElement('option',v,select);o.value=v;});select.value=row.status||'Baru';label.appendChild(select);
- const save=makeElement('button','Simpan Status',actions);save.type='button';save.className='rounded-full bg-gold text-on-gold px-4 py-2 text-sm font-semibold';save.addEventListener('click',async()=>{setBusy(save,true,'Menyimpan…');const r=await api('simpan',{tab:'PesanMasuk',id:row.id||row.ID,row:{status:select.value}});setBusy(save,false);if(r.ok){row.status=select.value;delete cache.PesanMasuk;await renderMessageManager(true);showMessageDetail(row);showAdminToast('Status pesan berhasil diperbarui.');}else showAdminToast(r.message||'Status gagal diperbarui.',true);});
- if(row.whatsapp){const wa=String(row.whatsapp).replace(/\D/g,'');const link=makeElement('a','Balas via WhatsApp',actions);link.href='https://wa.me/'+wa;link.target='_blank';link.rel='noopener noreferrer';link.className='rounded-full border border-border px-4 py-2 text-sm';}
-}
-function exportRowsCsv(filename,rows){
- const all=rows||[];if(!all.length){showAdminToast('Tidak ada data untuk diekspor.',true);return;}
- const keys=[...new Set(all.flatMap(row=>Object.keys(row)))];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv=[keys.map(q).join(','),...all.map(row=>keys.map(k=>q(row[k])).join(','))].join('\r\n');
- const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
-}
-function bindReportControls(){
- const load=$('#reportLoad');if(load&&!load.dataset.bound){load.dataset.bound='1';load.addEventListener('click',loadReportData);}
- const csv=$('#reportCsv');if(csv&&!csv.dataset.bound){csv.dataset.bound='1';csv.addEventListener('click',()=>{if(!reportData){showAdminToast('Tampilkan laporan terlebih dahulu.',true);return;}const rows=[...(reportData.pesan?.baris||[]),...(reportData.statistik?.baris||[])];exportRowsCsv('laporan-msr.csv',rows);});}
- const print=$('#reportPrint');if(print&&!print.dataset.bound){print.dataset.bound='1';print.addEventListener('click',()=>window.print());}
-}
-async function loadReportData(){
- const from=$('#reportFrom')?.value||'',to=$('#reportTo')?.value||'',type=$('#reportType')?.value||'Semua';
- if(from&&to&&from>to){showAdminToast('Tanggal awal tidak boleh melewati tanggal akhir.',true);return;}
- const button=$('#reportLoad');setBusy(button,true,'Memuat…');
- const result=await api('laporan',{dari:from,sampai:to,jenis:type});setBusy(button,false);
- if(!result.ok){showAdminToast(result.message||'Laporan gagal dimuat.',true);return;}
- reportData=result;drawReportData();
-}
-function drawReportData(){
- const summary=$('#reportSummary'),results=$('#reportResults');if(!summary||!results)return;
- summary.textContent='';results.textContent='';
- const messages=reportData.pesan?.baris||[],stats=reportData.statistik?.baris||[];
- [['Pesan Masuk',messages.length],['Catatan Statistik',stats.length],['Unduhan CV',stats.filter(r=>normalized(r.halaman)==='cv').reduce((a,r)=>a+(Number(r.jumlah)||0),0)]].forEach(([label,value])=>{const card=makeElement('div',undefined,summary);card.className='rounded-lg bg-surface-muted border border-border p-4';makeElement('div',String(value).toLocaleString('id-ID'),card).className='text-2xl font-bold text-gold';makeElement('div',label,card).className='text-xs text-text-secondary mt-1';});
- const appendTable=(title,rows,columns)=>{
-  if(!rows.length)return;makeElement('h3',title,results).className='font-semibold text-on-surface mt-4 mb-2';
-  const wrap=makeElement('div',undefined,results);wrap.className='overflow-x-auto border border-border rounded-lg';
-  const table=makeElement('table',undefined,wrap);table.className='w-full min-w-[600px]';
-  const head=makeElement('tr',undefined,table);head.className='bg-surface-muted';
-  columns.forEach(k=>makeElement('th',k,head).className='text-left p-3 text-xs');
-  rows.slice(0,100).forEach(row=>{const tr=makeElement('tr',undefined,table);tr.className='border-t border-border-subtle';columns.forEach(k=>makeElement('td',row[k]??'',tr).className='p-3 text-xs');});
- };
- if(reportData.pesan)appendTable('Pesan Masuk',messages,['waktu','nama','instansi','email','kebutuhan','status']);
- if(reportData.statistik)appendTable('Statistik Kunjungan & CV',stats,['tanggal','halaman','jumlah']);
 }
 async function atur() {
   const result=await api('pengaturan');
